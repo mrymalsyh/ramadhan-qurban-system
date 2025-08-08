@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qurban Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    <style>
+        :root {
+            --color-primary: #bf897f;    /* Muted Terracotta/Salmon */
+            --color-secondary: #dac2b2;  /* Light Beige */
+            --color-tertiary: #f7f2e0;   /* Creamy White/Off-White */
+            --color-accent: #707b6d;     /* Muted Green/Sage */
+            --color-text-dark: #3a3d3a;  /* Dark Charcoal */
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-tertiary); /* Creamy white background */
+            color: var(--color-text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            animation: fadeIn 1s ease-in;
+        }
+
+        header {
+            background-color: var(--color-primary); /* Muted Terracotta header */
+            padding: 15px 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-left-group {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            gap: 10px;
+            order: 1;
+        }
+
+        .header-left-group .logo-container {
+            display: flex;
+            align-items: center;
+            margin-right: 10px;
+        }
+
+        .header-left-group .logo-container img {
+            max-width: 45px;
+            height: auto;
+            margin-right: 8px;
+            border-radius: 8px;
+        }
+
+        .header-left-group h1 {
+            color: var(--color-tertiary); /* Creamy white text on primary header */
+            font-size: 22px;
+            text-transform: uppercase;
+            font-weight: 700;
+            white-space: nowrap;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .header-right-icon {
+            color: var(--color-tertiary); /* Creamy white icon on primary header */
+            font-size: 32px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            order: 3;
+            margin-left: auto;
+        }
+
+        .header-right-icon:hover {
+            color: var(--color-secondary); /* Light Beige on hover */
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            margin: 0 auto;
+            min-width: 280px;
+            order: 2;
+            background-color: var(--color-accent); /* Muted Green background for nav bar */
+            padding: 0 20px;
+            border-radius: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+            color: var(--color-tertiary); /* Creamy white text on green background */
+            font-weight: 600;
+            font-size: 18px;
+            padding: 8px 0;
+            transition: color 0.3s ease, border-bottom 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--color-secondary); /* Light Beige underline on hover */
+            transition: width 0.3s ease-out;
+        }
+
+        nav ul li a:hover {
+            color: var(--color-secondary); /* Light Beige text on hover */
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: var(--color-tertiary); /* Creamy white lines for menu toggle */
+            border-radius: 5px;
+            transition: all 0.3s linear;
+            transform-origin: 1px;
+        }
+
+        .menu-toggle.open span:nth-child(1) {
+            transform: rotate(45deg);
+        }
+        .menu-toggle.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.open span:nth-child(3) {
+            transform: rotate(-45deg);
+        }
+
+        .menu-toggle:hover span {
+            background-color: var(--color-secondary); /* Light Beige on hover */
+        }
+
+        /* Form-specific styles */
+        .form-container {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 40px;
+            background-color: var(--color-tertiary); /* Creamy white background for form */
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-title {
+            text-align: center;
+            color: var(--color-primary); /* Muted Terracotta for form title */
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--color-text-dark); /* Dark Charcoal for labels */
+            font-size: 17px;
+        }
+
+        form input[type="text"],
+        form input[type="email"],
+        form input[type="number"],
+        form input[type="date"],
+        form input[type="time"],
+        form input[type="file"],
+        form select {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--color-secondary); /* Light Beige border */
+            border-radius: 8px;
+            font-size: 16px;
+            color: var(--color-text-dark);
+            background-color: var(--color-tertiary); /* Creamy white input background */
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        form input[type="text"]:focus,
+        form input[type="email"]:focus,
+        form input[type="number"]:focus,
+        form input[type="date"]:focus,
+        form input[type="time"]:focus,
+        form input[type="file"]:focus,
+        form select:focus {
+            outline: none;
+            border-color: var(--color-accent); /* Muted Green focus border */
+            box-shadow: 0 0 0 3px rgba(112, 123, 109, 0.2); /* Soft shadow on focus */
+        }
+
+        .checkbox-group {
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 400; /* Regular weight for checkbox label */
+            color: var(--color-text-dark);
+            font-size: 16px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto; /* Allow checkbox to be its natural size */
+            margin-bottom: 0;
+            transform: scale(1.2); /* Slightly larger checkbox */
+            accent-color: var(--color-accent); /* Muted green checkbox fill */
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            flex-wrap: wrap; /* Allow wrapping on smaller screens */
+        }
+
+        #totalPriceContainer {
+            text-align: center;
+            margin: 10px 0;
+            font-size: 20px;
+            color: var(--color-text-dark);
+            flex-basis: 100%; /* Take full width on smaller screens */
+            order: 1; /* Position before buttons on smaller screens */
+        }
+
+        #totalPrice {
+            color: var(--color-primary); /* Muted Terracotta for total amount */
+            font-weight: 700;
+            font-size: 24px;
+        }
+
+        .submit-btn, .back-btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: center;
+            flex-grow: 1; /* Allow buttons to grow */
+            margin: 10px; /* Space between buttons */
+            min-width: 150px; /* Ensure buttons don't get too small */
+        }
+
+        .submit-btn {
+            background-color: var(--color-accent); /* Muted Green for submit button */
+            color: var(--color-tertiary); /* Creamy white text on green */
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            order: 3; /* Position after back button on smaller screens */
+        }
+
+        .submit-btn:hover {
+            background-color: var(--color-secondary); /* Light Beige on hover */
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .back-btn {
+            background-color: transparent;
+            color: var(--color-primary); /* Muted Terracotta for back button text */
+            border: 2px solid var(--color-primary); /* Muted Terracotta border */
+            box-shadow: none;
+            order: 2; /* Position before submit button on smaller screens */
+        }
+
+        .back-btn:hover {
+            background-color: var(--color-primary); /* Muted Terracotta background on hover */
+            color: var(--color-tertiary); /* Creamy white text on hover */
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Mobile responsiveness for form */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+            .header-left-group {
+                width: auto;
+                margin-bottom: 10px;
+            }
+            .header-left-group h1 {
+                font-size: 18px;
+            }
+            .menu-toggle {
+                display: flex;
+                order: 3;
+                position: static;
+                margin-left: auto;
+            }
+            .header-right-icon {
+                order: 2;
+                font-size: 26px;
+                margin-left: 10px;
+            }
+            nav {
+                width: 100%;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease-in-out;
+                background-color: var(--color-accent);
+                padding: 0 20px;
+                order: 4;
+                justify-content: center;
+                margin: 0 auto;
+                border-radius: 0;
+            }
+            nav.open {
+                max-height: 300px;
+                padding: 10px 20px;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                padding-bottom: 15px;
+                width: 100%;
+            }
+            nav ul li a {
+                padding: 10px 0;
+                font-size: 18px;
+                width: 100%;
+                text-align: center;
+                color: var(--color-tertiary);
+            }
+            nav ul li a:hover {
+                color: var(--color-secondary);
+            }
+
+            .form-container {
+                margin: 30px 15px;
+                padding: 25px;
+            }
+            .form-title {
+                font-size: 30px;
+                margin-bottom: 25px;
+            }
+            form label {
+                font-size: 16px;
+            }
+            form input, form select {
+                padding: 10px 12px;
+                font-size: 15px;
+                margin-bottom: 18px;
+            }
+            .form-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+            #totalPriceContainer {
+                font-size: 18px;
+                order: 1; /* Ensure total price is always at the top of form-actions */
+            }
+            #totalPrice {
+                font-size: 22px;
+            }
+            .submit-btn, .back-btn {
+                width: 100%;
+                margin: 0;
+                padding: 12px 20px;
+                font-size: 16px;
+            }
+            .back-btn {
+                order: 2; /* "Go Back" button always second */
+            }
+            .submit-btn {
+                order: 3; /* "Submit Registration" button always last */
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 10px 15px;
+            }
+            .header-left-group h1 {
+                font-size: 16px;
+            }
+            .header-right-icon {
+                font-size: 24px;
+            }
+            .menu-toggle {
+                width: 25px;
+                height: 20px;
+            }
+            nav.open {
+                max-height: 250px;
+            }
+            .form-title {
+                font-size: 26px;
+            }
+            form label {
+                font-size: 15px;
+            }
+            form input, form select {
+                font-size: 14px;
+            }
+        }
+
+        footer {
+            background-color: var(--color-primary); /* Muted Terracotta footer */
+            color: var(--color-tertiary); /* Creamy white text on primary footer */
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        footer p {
+            margin: 8px 0;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        footer .footer-info {
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        footer .social-links {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        footer .social-links a {
+            color: var(--color-tertiary); /* Creamy white icons on primary footer */
+            font-size: 22px;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        footer .social-links a:hover {
+            color: var(--color-secondary); /* Light Beige on hover */
+        }
+    </style>
+    {% load static %}
+</head>
+<body>
+    <header>
+        <div class="header-left-group">
+            <div class="logo-container">
+                <img src="{% static 'logo.png' %}" alt="Rizq4Ummah Logo">
+                <img src="{% static 'mbtklogo.png' %}" alt="MBTK Logo">
+            </div>
+            <h1>Rizq4Ummah</h1>
+        </div>
+
+        <nav id="main-nav">
+            <ul>
+                <li><a href="{% url 'mainpage' %}">Home</a></li>
+                <li><a href="{% url 'registerinfa' %}">Infa'</a></li>
+                <li><a href="{% url 'registerqurban' %}">Qurban</a></li>
+            </ul>
+        </nav>
+
+        <a href="{% url 'login' %}" class="header-right-icon" aria-label="Go to login page">
+            <span class="material-symbols-outlined">person</span>
+        </a>
+
+        <button class="menu-toggle" aria-label="Toggle navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <div class="form-container">
+        <h1 class="form-title">Qurban Registration</h1>
+        <form id="qurbanForm" action="{% url 'submit_qurban' %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label for="userIC">Donor IC</label>
+            <input type="text" id="userIC" name="userIC" required>
+
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" name="phone" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="animalType">Animal Type:</label>
+            <select id="animalType" name="animalType" required>
+                <option value="">-- Select Animal --</option>
+                <option value="cow">Cow</option>
+                <option value="goat">Goat</option>
+                <option value="camel">Camel</option>
+                <option value="buffalo">Buffalo</option>
+                <option value="sheep">Sheep</option>
+            </select>
+
+            <label for="participationType">Participation Type:</label>
+            <select id="participationType" name="participationType" required></select>
+
+            <div id="wholeAmountDiv" style="display:none;">
+                <label for="wholeAmount">Number of Animals to Qurban:</label>
+                <input type="number" id="wholeAmount" name="wholeAmount" min="1" value="1" />
+            </div>
+
+            <div id="partAmountDiv" style="display:none;">
+                <label for="partAmount">Number of Parts to Qurban (max 6):</label>
+                <input type="number" id="partAmount" name="partAmount" min="1" max="6" value="1" />
+            </div>
+
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="donateMeat" name="donateMeat" />
+                    Donate Meat
+                </label>
+            </div>
+
+            <div id="recipientTypeDiv" style="display:none;">
+                <label for="recipientType">Recipient Type for Meat Donation:</label>
+                <select id="recipientType" name="recipientType">
+                    <option value="">-- Select Type --</option>
+                    <option value="B40">B40</option>
+                    <option value="Orphans">Orphans</option>
+                    <option value="Single Mom">Single Mom</option>
+                    <option value="Asnaf">Asnaf</option>
+                    <option value="Refugees">Refugees</option>
+                    <option value="Muallaf">Muallaf</option>
+                    <option value="OKU">OKU</option>
+                </select>
+            </div>
+
+            <label for="deliveryMethod">Meat Collection Type:</label>
+            <select id="deliveryMethod" name="deliveryMethod" required>
+                <option value="">-- Select Delivery Method --</option>
+                <option value="pickup">Pickup</option>
+                <option value="mosque">Mosque Delivery</option>
+            </select>
+
+            <div id="pickupDateTimeDiv" style="display:none;">
+                <label for="pickupDate">Preferred Pickup Date:</label>
+                <input type="date" id="pickupDate" name="pickupDate" />
+
+                <label for="pickupTime">Preferred Pickup Time:</label>
+                <input type="time" id="pickupTime" name="pickupTime" />
+            </div>
+
+            <div id="mosqueAddressDiv" style="display:none;">
+                <label for="houseAddress">House Address:</label>
+                <input type="text" id="houseAddress" name="houseAddress" />
+            </div>
+
+            <label for="qurban_proof">Upload Proof:</label>
+            <input type="file" id="qurban_proof" name="qurban_proof" />
+
+            <div class="form-actions">
+                <div id="totalPriceContainer">
+                    <strong>Total Price: RM <span id="totalPrice">0</span></strong>
+                </div>
+                <a href="{% url 'mainpage' %}" class="back-btn">Go Back</a>
+                <button type="submit" class="submit-btn">Submit Registration</button>
+            </div>
+
+        </form>
+      
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Ramadhan & Qurban Management System | All rights reserved.</p>
+        <div class="footer-info">
+            <p>Made by ITPro Solution Sdn Bhd</p>
+            <p>Managed by Masjid Bandar Teknologi Kajang</p>
+            <p>Contact: info@itprosolution.com</p>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.facebook.com/itprosolution" target="_blank" aria-label="Facebook (opens in new tab)"><span class="material-symbols-outlined">facebook</span></a>
+            <a href="https://twitter.com/itprosolution" target="_blank" aria-label="Twitter (opens in new tab)"><span class="material-symbols-outlined">X</span></a>
+            <a href="https://www.instagram.com/itprosolution" target="_blank" aria-label="Instagram (opens in new tab)"><span class="material-symbols-outlined">instagram</span></a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const mainNav = document.getElementById('main-nav');
+
+            menuToggle.addEventListener('click', () => {
+                mainNav.classList.toggle('open');
+                menuToggle.classList.toggle('open');
+            });
+
+            mainNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        mainNav.classList.remove('open');
+                        menuToggle.classList.remove('open');
+                    }
+                });
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) {
+                    mainNav.classList.remove('open');
+                    menuToggle.classList.remove('open');
+                }
+            });
+
+            const animalType = document.getElementById('animalType');
+            const participationType = document.getElementById('participationType');
+            const wholeAmountDiv = document.getElementById('wholeAmountDiv');
+            const partAmountDiv = document.getElementById('partAmountDiv');
+            const partAmount = document.getElementById('partAmount');
+            const donateMeat = document.getElementById('donateMeat');
+            const recipientTypeDiv = document.getElementById('recipientTypeDiv');
+            const deliveryMethod = document.getElementById('deliveryMethod');
+            const pickupDateTimeDiv = document.getElementById('pickupDateTimeDiv');
+            const mosqueAddressDiv = document.getElementById('mosqueAddressDiv');
+
+            const animalsWithPart = ['cow', 'buffalo', 'camel'];
+
+            function updateParticipationOptions() {
+                participationType.innerHTML = '';
+                participationType.disabled = true;
+
+                if (!animalType.value) return;
+
+                participationType.disabled = false;
+                let options = '<option value="whole">Whole</option>';
+                if (animalsWithPart.includes(animalType.value)) {
+                    options += '<option value="part">Part (1/7)</option>';
+                }
+
+                participationType.innerHTML = options;
+                participationType.value = 'whole';
+                updateParticipationInputs();
+            }
+
+            function updateParticipationInputs() {
+                if (participationType.value === 'whole') {
+                    wholeAmountDiv.style.display = 'block';
+                    partAmountDiv.style.display = 'none';
+                } else {
+                    wholeAmountDiv.style.display = 'none';
+                    partAmountDiv.style.display = 'block';
+                    partAmount.value = 1;
+                }
+            }
+
+            function updateRecipientType() {
+                recipientTypeDiv.style.display = donateMeat.checked ? 'block' : 'none';
+                if (!donateMeat.checked) {
+                    document.getElementById('recipientType').value = '';
+                }
+            }
+
+            function updatePickupDateTime() {
+                pickupDateTimeDiv.style.display = deliveryMethod.value === 'pickup' ? 'block' : 'none';
+                if (deliveryMethod.value !== 'pickup') {
+                    document.getElementById('pickupDate').value = '';
+                    document.getElementById('pickupTime').value = '';
+                }
+            }
+
+            function updateMosqueAddress() {
+                mosqueAddressDiv.style.display = deliveryMethod.value === 'mosque' ? 'block' : 'none';
+                if (deliveryMethod.value !== 'mosque') {
+                    document.getElementById('houseAddress').value = '';
+                }
+            }
+
+            animalType.addEventListener('change', updateParticipationOptions);
+            participationType.addEventListener('change', updateParticipationInputs);
+            donateMeat.addEventListener('change', updateRecipientType);
+            deliveryMethod.addEventListener('change', () => {
+                updatePickupDateTime();
+                updateMosqueAddress();
+            });
+
+            partAmount.addEventListener('input', () => {
+                if (partAmount.value > 6) partAmount.value = 6;
+                if (partAmount.value < 1) partAmount.value = 1;
+            });
+
+            updateParticipationOptions();
+            updateRecipientType();
+            updatePickupDateTime();
+            updateMosqueAddress();
+        
+            const prices = {
+                'goat': { 'whole': 900 },
+                'sheep': { 'whole': 900 },
+                'camel': { 'whole': 4130, 'part': 590 },
+                'cow': { 'whole': 5950, 'part': 850 },
+                'buffalo': { 'whole': 5950, 'part': 850 }
+            };
+
+            const animalTypeSelect = document.getElementById('animalType');
+            const participationTypeSelect = document.getElementById('participationType');
+            const wholeAmountInput = document.getElementById('wholeAmount');
+            const partAmountInput = document.getElementById('partAmount');
+            const totalPriceSpan = document.getElementById('totalPrice');
+
+            function updateTotalPrice() {
+                const animalType = animalTypeSelect.value;
+                const participationType = participationTypeSelect.value;
+
+                if (!animalType || !participationType || !prices[animalType] || !prices[animalType][participationType]) {
+                    totalPriceSpan.textContent = '0';
+                    return;
+                }
+
+                const unitPrice = prices[animalType][participationType];
+                let amount = 0;
+
+                if (participationType === 'whole') {
+                    amount = parseInt(wholeAmountInput.value || 0);
+                } else if (participationType === 'part') {
+                    amount = parseInt(partAmountInput.value || 0);
+                }
+
+                if (!isNaN(amount)) {
+                    totalPriceSpan.textContent = (unitPrice * amount).toFixed(2); // Ensure two decimal places
+                }
+            }
+
+            animalTypeSelect.addEventListener('change', function () {
+                const selectedAnimal = this.value;
+                participationTypeSelect.innerHTML = '<option value="">-- Select Participation --</option>';
+                if (selectedAnimal && prices[selectedAnimal]) {
+                    for (const type in prices[selectedAnimal]) {
+                        const option = document.createElement('option');
+                        option.value = type;
+                        option.text = type.charAt(0).toUpperCase() + type.slice(1);
+                        participationTypeSelect.appendChild(option);
+                    }
+                }
+
+                document.getElementById('wholeAmountDiv').style.display = 'none';
+                document.getElementById('partAmountDiv').style.display = 'none';
+                updateTotalPrice();
+            });
+
+            participationTypeSelect.addEventListener('change', function () {
+                const type = this.value;
+                document.getElementById('wholeAmountDiv').style.display = type === 'whole' ? 'block' : 'none';
+                document.getElementById('partAmountDiv').style.display = type === 'part' ? 'block' : 'none';
+                updateTotalPrice();
+            });
+
+            wholeAmountInput.addEventListener('input', updateTotalPrice);
+            partAmountInput.addEventListener('input', updateTotalPrice);
+            
+            // Initial call to set up the form correctly on page load
+            animalTypeSelect.dispatchEvent(new Event('change'));
+        });
+    </script>
+
+</body>
+</html>

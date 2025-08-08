@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Qurban Participant List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        :root {
+            --primary-color: #45304d;
+            --secondary-color: #506f8a;
+            --accent-color: #aadbe3;
+            --background-color: #d8c0cb;
+            --text-color: #48293d;
+            --light-text-color: rgba(255, 255, 255, 0.8);
+            --light-hover-color: rgba(255, 255, 255, 0.1);
+            --white: #ffffff;
+            --shadow-light: rgba(0,0,0,0.05);
+            --shadow-medium: rgba(0,0,0,0.1);
+            --shadow-dark: rgba(0,0,0,0.2);
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .app-wrapper {
+            display: flex;
+            flex-grow: 1;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        #sidebar {
+            width: 270px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 20px 0;
+            box-shadow: 2px 0 10px var(--shadow-medium);
+            display: flex;
+            flex-direction: column;
+            transition: width 0.3s ease, transform 0.3s ease;
+            flex-shrink: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+            z-index: 1000;
+        }
+
+        #sidebar.collapsed {
+            width: 60px;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            padding: 10px 20px 30px 20px;
+            white-space: nowrap;
+            justify-content: space-between;
+        }
+
+        #sidebar.collapsed .sidebar-header {
+            justify-content: center;
+            padding: 10px 10px 30px;
+        }
+
+        .sidebar-header .logo-icon {
+            background-color: var(--secondary-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-right: 15px;
+        }
+
+        #sidebar.collapsed .sidebar-header .logo-icon {
+            margin-right: 0;
+        }
+
+        .sidebar-header .app-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        #sidebar.collapsed .sidebar-header .app-name {
+            display: none;
+        }
+
+        .sidebar-toggle-desktop-btn {
+            background: none;
+            border: none;
+            color: var(--light-text-color);
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 5px;
+            line-height: 1;
+            transition: transform 0.3s ease, color 0.3s ease;
+            margin-left: auto;
+        }
+
+        .sidebar-toggle-desktop-btn:hover {
+            color: var(--white);
+        }
+
+        #sidebar.collapsed .sidebar-toggle-desktop-btn .material-symbols-outlined {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .sidebar-nav li a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--light-text-color);
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        #sidebar.collapsed .sidebar-nav li a {
+            justify-content: center;
+            padding: 12px 0;
+        }
+
+        .sidebar-nav li a .material-symbols-outlined {
+            margin-right: 15px;
+            font-size: 1.4rem;
+        }
+
+        #sidebar.collapsed .sidebar-nav li a .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .sidebar-nav li a .nav-text {
+            transition: opacity 0.3s ease, width 0.3s ease;
+        }
+
+        #sidebar.collapsed .sidebar-nav li a .nav-text {
+            opacity: 0;
+            width: 0;
+            overflow: hidden;
+        }
+
+        .sidebar-nav li a:hover {
+            background-color: var(--light-hover-color);
+            color: var(--white);
+        }
+
+        .sidebar-nav li.active a {
+            background-color: #48293d;
+            color: var(--white);
+            font-weight: 600;
+            border-left: 5px solid var(--accent-color);
+            padding-left: 15px;
+        }
+
+        #sidebar.collapsed .sidebar-nav li.active a {
+            border-left: none;
+            border-top: 3px solid var(--accent-color);
+            padding-left: 0;
+        }
+        .sidebar-dropdown-menu {
+            list-style: none;
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-dropdown.open .sidebar-dropdown-menu {
+            max-height: 200px;
+        }
+
+        .sidebar-dropdown-menu li a {
+            padding: 10px 20px 10px 45px;
+            font-size: 0.9rem;
+            color: var(--light-text-color);
+        }
+
+        #sidebar.collapsed .sidebar-dropdown-menu li a {
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        .sidebar-dropdown-menu li a:hover {
+            background-color: var(--light-hover-color);
+            color: var(--white);
+        }
+
+        .sidebar-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--light-text-color);
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            white-space: nowrap;
+            justify-content: space-between;
+        }
+
+        #sidebar.collapsed .sidebar-dropdown-toggle {
+            justify-content: center;
+            padding: 12px 0;
+        }
+
+        .sidebar-dropdown-toggle .material-symbols-outlined {
+            margin-right: 15px;
+            font-size: 1.4rem;
+        }
+
+        #sidebar.collapsed .sidebar-dropdown-toggle .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .sidebar-dropdown-toggle .nav-text {
+            transition: opacity 0.3s ease, width 0.3s ease;
+        }
+
+        #sidebar.collapsed .sidebar-dropdown-toggle .nav-text {
+            opacity: 0;
+            width: 0;
+            overflow: hidden;
+        }
+
+        .sidebar-dropdown-toggle .dropdown-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        #sidebar.collapsed .sidebar-dropdown-toggle .dropdown-icon {
+            display: none;
+        }
+
+        .sidebar-dropdown.open .sidebar-dropdown-toggle .dropdown-icon {
+            transform: rotate(90deg);
+        }
+
+
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            white-space: nowrap;
+        }
+
+        #sidebar.collapsed .sidebar-footer {
+            padding: 20px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .sidebar-footer a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--light-text-color);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .sidebar-footer a .material-symbols-outlined {
+            margin-right: 15px;
+            font-size: 1.3rem;
+        }
+
+        #sidebar.collapsed .sidebar-footer a .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        #sidebar.collapsed .sidebar-footer .nav-text {
+            display: none;
+        }
+
+        .sidebar-footer a:hover {
+            color: var(--white);
+        }
+
+        .main-content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            background-color: var(--background-color);
+            padding: 0 40px;
+            transition: padding 0.3s ease;
+        }
+
+        #top-bar {
+            background-color: var(--white);
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px var(--shadow-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 40px 0 0 0;
+            border-radius: 12px;
+            flex-shrink: 0;
+            width: 100%;
+            max-width: 1400px;
+            align-self: center;
+        }
+
+        .top-bar-left {
+            display: flex;
+            align-items: center;
+        }
+
+        #sidebar-mobile-toggle-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+            margin-right: 20px;
+            display: none;
+        }
+
+        .page-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .top-action-item {
+            color: #666;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .top-action-item:hover {
+            color: var(--secondary-color);
+        }
+
+        .user-profile-dropdown {
+            position: relative;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 5px 0;
+        }
+
+        .user-profile-dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 10px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: var(--text-color);
+            margin-right: 5px;
+        }
+
+        .dropdown-arrow {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--white);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px var(--shadow-dark);
+            z-index: 100;
+            top: 100%;
+            right: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .dropdown-content a {
+            color: var(--text-color);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px var(--shadow-medium);
+            padding: 30px;
+            width: 100%;
+            max-width: 1200px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 40px;
+            align-self: center;
+            box-sizing: border-box;
+            margin-top: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        table thead tr {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: left;
+        }
+
+        table th, table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table th {
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+        }
+
+        table tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        table tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .infa-row.active, .qurban-row.active {
+            background-color: #e3ebec;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            color: white;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            user-select: none;
+        }
+
+        .btn-update {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-update:hover {
+            background-color: #405c74;
+            transform: translateY(-2px);
+        }
+
+        .btn-delete {
+            background-color: #d9534f;
+        }
+
+        .btn-delete:hover {
+            background-color: #c9302c;
+            transform: translateY(-2px);
+        }
+
+        .infa-details-row, .qurban-details-row {
+            display: none;
+            width: 100%;
+        }
+
+        .infa-details-content, .qurban-details-content {
+            background-color: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.05);
+            color: var(--text-color);
+            font-size: 0.95rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 30px;
+            justify-content: space-between;
+        }
+
+        .infa-details-content div, .qurban-details-content div {
+            flex: 1 1 calc(33% - 20px);
+            min-width: 180px;
+            box-sizing: border-box;
+        }
+
+        .infa-details-content strong, .qurban-details-content strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 3px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .detail-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            padding: 5px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            width: 30px;
+            height: 30px;
+            margin-right: 5px;
+        }
+
+        .detail-toggle-btn:hover {
+            background-color: rgba(0,0,0,0.05);
+            transform: translateY(-1px);
+        }
+
+        .detail-toggle-btn .material-symbols-outlined {
+            font-size: 1.2rem;
+            transition: transform 0.2s ease;
+        }
+
+        .infa-row.active .detail-toggle-btn .material-symbols-outlined,
+        .qurban-row.active .detail-toggle-btn .material-symbols-outlined {
+            transform: rotate(180deg);
+        }
+
+
+        @media (max-width: 1024px) {
+            #sidebar {
+                width: 60px;
+            }
+            .sidebar-header .app-name {
+                display: none;
+            }
+            .sidebar-header {
+                padding: 10px 10px 30px;
+                justify-content: center;
+            }
+            .sidebar-header .logo-icon {
+                margin-right: 0;
+            }
+            .sidebar-toggle-desktop-btn {
+                margin-left: 0;
+                position: absolute;
+                top: 20px;
+                right: -10px;
+            }
+            #sidebar.collapsed .sidebar-toggle-desktop-btn .material-symbols-outlined {
+                transform: rotate(180deg);
+            }
+            .sidebar-nav li a .nav-text,
+            .sidebar-footer .nav-text {
+                display: none;
+            }
+            .sidebar-nav li a,
+            .sidebar-footer a {
+                justify-content: center;
+                padding: 12px 0;
+            }
+            .sidebar-nav li a .material-symbols-outlined,
+            .sidebar-footer a .material-symbols-outlined {
+                margin-right: 0;
+            }
+            .sidebar-nav li.active a {
+                border-left: none;
+                border-top: 3px solid var(--accent-color);
+                padding-left: 0;
+            }
+            .sidebar-footer {
+                padding: 20px 0;
+            }
+            .sidebar-dropdown-toggle .nav-text {
+                opacity: 0;
+                width: 0;
+                overflow: hidden;
+            }
+            .sidebar-dropdown-toggle .dropdown-icon {
+                display: none;
+            }
+            .sidebar-dropdown-toggle {
+                justify-content: center;
+                padding: 12px 0;
+            }
+            .sidebar-dropdown-toggle .material-symbols-outlined {
+                margin-right: 0;
+            }
+            .sidebar-dropdown-menu li a {
+                padding: 10px 0;
+                justify-content: center;
+            }
+            .main-content-area {
+                padding: 0 20px;
+            }
+            #top-bar {
+                padding: 15px 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100%;
+                width: 220px;
+                transform: translateX(-100%);
+                box-shadow: 5px 0 15px var(--shadow-dark);
+                transition: transform 0.3s ease;
+            }
+            #sidebar.collapsed {
+                transform: translateX(-100%);
+            }
+            #sidebar.show {
+                transform: translateX(0);
+            }
+            #sidebar-mobile-toggle-btn {
+                display: block;
+            }
+            .sidebar-toggle-desktop-btn {
+                display: none;
+            }
+            #top-bar {
+                margin-top: 20px;
+            }
+            h1 {
+                margin-top: 30px;
+                font-size: 2rem;
+            }
+            .main-content-area {
+                padding: 0 15px;
+                position: relative;
+            }
+            .main-content-area.overlay::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.4);
+                z-index: 999;
+            }
+            .top-bar-right {
+                gap: 10px;
+            }
+            .container {
+                margin-top: 20px;
+                margin-bottom: 20px;
+                padding: 20px;
+                max-width: 100%;
+            }
+            h2 {
+                font-size: 1.5rem;
+                margin-top: 30px;
+            }
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+
+            tr {
+                border: 1px solid #eee;
+                margin-bottom: 10px;
+                border-radius: 8px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            }
+
+            td {
+                border: none;
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+            }
+
+            td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                width: 45%;
+                padding-left: 15px;
+                font-weight: bold;
+                text-align: left;
+                white-space: nowrap;
+            }
+            .infa-details-row td, .qurban-details-row td {
+                padding-left: 20px;
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+                margin-bottom: 20px;
+            }
+            #top-bar {
+                padding: 10px 15px;
+                margin-top: 15px;
+            }
+            .page-title {
+                font-size: 1.1rem;
+            }
+            .top-action-item {
+                font-size: 1rem;
+            }
+            .user-name {
+                display: none;
+            }
+            .user-avatar {
+                width: 30px;
+                height: 30px;
+            }
+            .container {
+                padding: 15px;
+            }
+            h2 {
+                font-size: 1.3rem;
+            }
+            td::before {
+                width: 40%;
+                padding-left: 10px;
+            }
+        }
+
+        .message.success {
+            background-color: #e3ebec;
+            color: #48293d;
+            border: 1px solid #aadbe3;
+            padding: 14px 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 16px;
+            font-weight: 500;
+            box-shadow: 0 2px 6px rgba(58, 90, 64, 0.1);
+            text-align: center;
+        }
+
+        .donation-info-message {
+            background-color: #aadbe3;
+            color: #45304d;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-icon">R</span>
+                <span class="app-name">Rizq4Ummah</span>
+                <button id="sidebar-desktop-toggle-btn" class="sidebar-toggle-desktop-btn">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </button>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="{% url 'qurbanajkmainpage' %}"><span class="material-symbols-outlined">dashboard</span> <span class="nav-text">Dashboard</span></a></li>
+                <li><a href="{% url 'displayrecipientqurban' %}"><span class="material-symbols-outlined">groups</span> <span class="nav-text">Recipients</span></a></li>
+                <li><a href="{% url 'displayajkqurban' %}"><span class="material-symbols-outlined">person</span> <span class="nav-text">Committee List</span></a></li>
+                <li class="sidebar-dropdown active"  > <a href="#" class="sidebar-dropdown-toggle">
+                        <span class="material-symbols-outlined">pets</span> 
+                        <span class="nav-text">Qurban List</span>
+                        <span class="material-symbols-outlined dropdown-icon">chevron_right</span>
+                    </a>
+                    <ul class="sidebar-dropdown-menu">
+                        <li><a href="#whole-meat-donations"><span class="nav-text">Whole Meat Donations</span></a></li> <li><a href="#part-meat-donations"><span class="nav-text">Part Meat Donations</span></a></li>
+                        <li><a href="#non-meat-donations"><span class="nav-text">Non-Meat Donations</span></a></li>
+                    </ul>
+                </li>
+                <li><a href="{% url 'reportqurbanajk' %}"><span class="material-symbols-outlined">summarize</span> <span class="nav-text">Qurban Reports</span></a></li>
+                <li><a href="{% url 'qurbanmatching' %}"><span class="material-symbols-outlined">select_check_box</span> <span class="nav-text">Matching</span></a></li>
+                
+            </ul>
+            <div class="sidebar-footer">
+                <a href="{% url 'logoutqurban' %}"><span class="material-symbols-outlined">logout</span> <span class="nav-text">Logout</span></a>
+            </div>
+        </aside>
+
+        <div class="main-content-area" id="main-content-area">
+            <header id="top-bar">
+                <div class="top-bar-left">
+                    <button id="sidebar-mobile-toggle-btn" class="top-bar-toggle-btn">☰</button>
+                    <span class="page-title">Qurban Participant List</span>
+                </div>
+                <div class="top-bar-right">
+                    <div class="user-profile-dropdown">
+                        <img src="https://via.placeholder.com/30/cccccc/ffffff?text=U" alt="User Avatar" class="user-avatar">
+                        <span class="user-name">Welcome, {{ request.session.name }}!</span>
+                    </div>
+                </div>
+            </header>
+
+            {% if messages %}
+                    {% for message in messages %}
+                        <div class="message success">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+            <div class="container">
+                <h1>Qurban Participant List</h1>
+
+                <div class="donation-info-message">
+                    1/3 of the each Qurban meat will be donated and each part will be distributed to 2 persons.
+                </div>
+
+                <h2 id="whole-meat-donations">Participants Who Donated Meat (Whole)</h2>
+                <table id="table-whole">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>IC</th>
+                            <th>Name</th>
+                            <th>Animal</th>
+                            <th>Amount to be Qurbaned</th>
+                            <th>Donation Portion</th>
+                            <th>Number of Recipients</th>
+                            <th>Recipient Type</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in donate_whole %}
+                        <tr class="qurban-row">
+                            <td data-label="#">{{ forloop.counter }}</td>
+                            <td data-label="IC">{{ p.donor.useric }}</td>
+                            <td data-label="Name">{{ p.donor.name }}</td>
+                            <td data-label="Animal">{{ p.animal_type }}</td>
+                            <td data-label="Amount to be Qurbaned">{{ p.whole_amount }}</td>
+                            <td data-label="Donation Portion">{{ p.amount_to_donate|default:"N/A" }} parts</td>
+                            <td data-label="Number of Recipients">{{ p.number_recipients|default:"N/A" }}</td>
+                            <td data-label="Recipient Type">{{ p.recipient_type }}</td>
+                            <td data-label="Action">
+                                <div class="btn-group">
+                                    <button type="button" class="detail-toggle-btn">
+                                        <span class="material-symbols-outlined">expand_more</span>
+                                    </button>
+                                    <a href="{% url 'confirmdeletequrbanajk' p.id %}" class="btn btn-delete">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="qurban-details-row">
+                            <td colspan="10">
+                                <div class="qurban-details-content">
+                                    <div><strong>Phone:</strong> {{ p.donor.phone }}</div>
+                                    <div><strong>Email:</strong> {{ p.donor.email }}</div>
+                                    <div><strong>Meat Collection:</strong> {{ p.collection_meat_type }}</div>
+                                    {% if p.collection_meat_type == "mosque" %}
+                                        <div><strong>Address:</strong> {{ p.location }}</div>
+                                    {% elif p.collection_meat_type == "pickup" %}
+                                        <div><strong>Pickup:</strong> {{ p.pickup_date }} at {{ p.pickup_time }}</div>
+                                    {% endif %}
+                                    <div><strong>Proof:</strong>
+                                        {% if p.payment_proof %}
+                                            <a href="{{ p.payment_proof.url }}" target="_blank">View Image</a>
+                                        {% else %}
+                                            Not uploaded
+                                        {% endif %}
+                                    </div>
+                                    <div></div>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="10" style="text-align:center;">No participants donated the whole animal.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <h2 id="part-meat-donations">Participants Who Donated Meat (Part)</h2>
+                <table id="table-part">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>IC</th>
+                            <th>Name</th>
+                            <th>Animal</th>
+                            <th>Amount to be Qurbaned</th>
+                            <th>Donation Portion</th>
+                            <th>Number of Recipients</th>
+                            <th>Recipient Type</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in donate_part %}
+                        <tr class="qurban-row">
+                            <td data-label="#">{{ forloop.counter }}</td>
+                            <td data-label="IC">{{ p.donor.useric }}</td>
+                            <td data-label="Name">{{ p.donor.name }}</td>
+                            <td data-label="Animal">{{ p.animal_type }}</td>
+                            <td data-label="Amount to be Qurbaned">{{ p.part_amount }}</td>
+                            <td data-label="Donation Portion">{{ p.amount_to_donate|default:"N/A" }} parts</td>
+                            <td data-label="Number of Recipients">{{ p.number_recipients|default:"N/A" }}</td>
+                            <td data-label="Recipient Type">{{ p.recipient_type }}</td>
+                            <td data-label="Action">
+                                <div class="btn-group">
+                                    <button type="button" class="detail-toggle-btn">
+                                        <span class="material-symbols-outlined">expand_more</span>
+                                    </button>
+                                    <a href="{% url 'confirmdeletequrbanajk' p.id %}" class="btn btn-delete">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="qurban-details-row">
+                            <td colspan="10">
+                                <div class="qurban-details-content">
+                                    <div><strong>Phone:</strong> {{ p.donor.phone }}</div>
+                                    <div><strong>Email:</strong> {{ p.donor.email }}</div>
+                                    <div><strong>Meat Collection:</strong> {{ p.collection_meat_type }}</div>
+                                    {% if p.collection_meat_type == "mosque" %}
+                                        <div><strong>Address:</strong> {{ p.location }}</div>
+                                    {% elif p.collection_meat_type == "pickup" %}
+                                        <div><strong>Pickup:</strong> {{ p.pickup_date }} at {{ p.pickup_time }}</div>
+                                    {% endif %}
+                                    <div><strong>Proof:</strong>
+                                        {% if p.payment_proof %}
+                                            <a href="{{ p.payment_proof.url }}" target="_blank">View Image</a>
+                                        {% else %}
+                                            Not uploaded
+                                        {% endif %}
+                                    </div>
+                                    <div></div>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="10" style="text-align:center;">No participants donated part of the animal.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <h2 id="non-meat-donations">Participants Who Did Not Donate Meat</h2>
+                <table id="table-non">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>IC</th>
+                            <th>Name</th>
+                            <th>Animal</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in non_donate_list %}
+                        <tr class="qurban-row">
+                            <td data-label="#">{{ forloop.counter }}</td>
+                            <td data-label="IC">{{ p.donor.useric }}</td>
+                            <td data-label="Name">{{ p.donor.name }}</td>
+                            <td data-label="Animal">{{ p.animal_type }}</td>
+                            <td data-label="Phone">{{ p.donor.phone }}</td>
+                            <td data-label="Email">{{ p.donor.email }}</td>
+                            <td data-label="Action">
+                                <div class="btn-group">
+                                    <button type="button" class="detail-toggle-btn">
+                                        <span class="material-symbols-outlined">expand_more</span>
+                                    </button>
+                                    <a href="{% url 'confirmdeletequrbanajk' p.id %}" class="btn btn-delete">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="qurban-details-row">
+                            <td colspan="7">
+                                <div class="qurban-details-content">
+                                    <div><strong>Phone:</strong> {{ p.donor.phone }}</div>
+                                    <div><strong>Email:</strong> {{ p.donor.email }}</div>
+                                    <div><strong>Meat Collection:</strong> {{ p.collection_meat_type }}</div>
+                                    {% if p.collection_meat_type == "mosque" %}
+                                        <div><strong>Address:</strong> {{ p.location }}</div>
+                                    {% elif p.collection_meat_type == "pickup" %}
+                                        <div><strong>Pickup:</strong> {{ p.pickup_date }} at {{ p.pickup_time }}</div>
+                                    {% endif %}
+                                    <div><strong>Proof:</strong>
+                                        {% if p.payment_proof %}
+                                            <a href="{{ p.payment_proof.url }}" target="_blank">View Image</a>
+                                        {% else %}
+                                            Not uploaded
+                                        {% endif %}
+                                    </div>
+                                    <div></div>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="7" style="text-align:center;">No participants found in this category.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebar = document.getElementById('sidebar');
+            const sidebarDesktopToggleBtn = document.getElementById('sidebar-desktop-toggle-btn');
+            const sidebarMobileToggleBtn = document.getElementById('sidebar-mobile-toggle-btn');
+            const mainContentArea = document.getElementById('main-content-area');
+
+            // --- Sidebar Collapse/Expand Logic ---
+            function initializeSidebar() {
+                if (window.innerWidth <= 1024) {
+                    sidebar.classList.add('collapsed');
+                    sidebar.classList.remove('show');
+                } else {
+                    sidebar.classList.remove('collapsed');
+                    sidebar.classList.remove('show');
+                    mainContentArea.classList.remove('overlay');
+                }
+            }
+
+            initializeSidebar();
+
+            sidebarDesktopToggleBtn.addEventListener('click', function() {
+                sidebar.classList.toggle('collapsed');
+                if (window.innerWidth <= 1024 && !sidebar.classList.contains('collapsed')) {
+                    sidebar.classList.add('show');
+                    mainContentArea.classList.add('overlay');
+                } else if (window.innerWidth <= 1024 && sidebar.classList.contains('collapsed')) {
+                    sidebar.classList.remove('show');
+                    mainContentArea.classList.remove('overlay');
+                }
+            });
+
+            sidebarMobileToggleBtn.addEventListener('click', function() {
+                sidebar.classList.toggle('show');
+                mainContentArea.classList.toggle('overlay');
+            });
+
+            mainContentArea.addEventListener('click', function(event) {
+                if (window.innerWidth <= 768 && sidebar.classList.contains('show') && !sidebar.contains(event.target) && event.target !== sidebarMobileToggleBtn) {
+                    sidebar.classList.remove('show');
+                    mainContentArea.classList.remove('overlay');
+                }
+            });
+
+            // --- Sidebar Dropdown Toggle Logic (Qurban List and others) ---
+            document.querySelectorAll('.sidebar-dropdown-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const parentLi = this.closest('li.sidebar-dropdown');
+                    
+                    document.querySelectorAll('li.sidebar-dropdown.open').forEach(openDropdown => {
+                        if (openDropdown !== parentLi) {
+                            openDropdown.classList.remove('open');
+                            openDropdown.querySelector('.sidebar-dropdown-menu').style.maxHeight = '0';
+                            // When another dropdown closes, its children should lose active state
+                            openDropdown.querySelectorAll('.sidebar-dropdown-menu a').forEach(childLink => {
+                                childLink.classList.remove('active');
+                            });
+                        }
+                    });
+
+                    parentLi.classList.toggle('open');
+                    const dropdownMenu = parentLi.querySelector('.sidebar-dropdown-menu');
+                    if (parentLi.classList.contains('open')) {
+                        dropdownMenu.style.maxHeight = dropdownMenu.scrollHeight + 'px';
+                    } else {
+                        dropdownMenu.style.maxHeight = '0';
+                        // When this dropdown closes, its active child should lose active state
+                        parentLi.querySelectorAll('.sidebar-dropdown-menu a').forEach(childLink => {
+                            childLink.classList.remove('active');
+                        });
+                    }
+                });
+            });
+
+            document.querySelectorAll('.sidebar-nav li a.active').forEach(activeLink => {
+                const parentDropdown = activeLink.closest('li.sidebar-dropdown');
+                if (parentDropdown && !parentDropdown.classList.contains('open')) {
+                    parentDropdown.classList.add('open');
+                    const dropdownMenu = parentDropdown.querySelector('.sidebar-dropdown-menu');
+                    dropdownMenu.style.maxHeight = dropdownMenu.scrollHeight + 'px';
+                }
+            });
+
+
+            document.querySelectorAll('.sidebar-dropdown-menu a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const hash = this.hash; 
+                    if (hash && hash.startsWith('#')) {
+                        e.preventDefault(); 
+
+                        document.querySelectorAll('.sidebar-nav li a').forEach(navLink => {
+                            navLink.classList.remove('active');
+                        });
+                        // Add active class to the clicked link
+                        this.classList.add('active');
+
+                        // Scroll to the target element in the main content
+                        const targetElement = document.getElementById(hash.substring(1));
+                        if (targetElement) {
+                            targetElement.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start' // Scrolls to the top of the element
+                            });
+                        }
+                    }
+                });
+            });
+
+            // --- Toggle individual Qurban row details ---
+            document.querySelectorAll('.detail-toggle-btn').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    const row = button.closest('.qurban-row');
+                    const detailRow = row.nextElementSibling;
+
+                    if (detailRow && detailRow.classList.contains('qurban-details-row')) {
+                        const isCurrentlyVisible = detailRow.style.display === 'table-row';
+
+                        // Hide all other open detail rows
+                        document.querySelectorAll('.qurban-details-row').forEach(tr => {
+                            if (tr !== detailRow) {
+                                tr.style.display = 'none';
+                                tr.previousElementSibling.classList.remove('active');
+                            }
+                        });
+
+                        // Toggle the clicked detail row
+                        if (!isCurrentlyVisible) {
+                            detailRow.style.display = 'table-row';
+                            row.classList.add('active');
+                        } else {
+                            detailRow.style.display = 'none';
+                            row.classList.remove('active');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

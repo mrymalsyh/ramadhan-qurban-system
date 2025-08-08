@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infa' Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    <style>
+        :root {
+            --color-primary: #bf897f;  
+            --color-secondary: #dac2b2;  
+            --color-tertiary: #f7f2e0;   
+            --color-accent: #707b6d;    
+            --color-text-dark: #3a3d3a;  
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-tertiary); 
+            color: var(--color-text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            animation: fadeIn 1s ease-in;
+        }
+
+        header {
+            background-color: var(--color-primary);
+            padding: 15px 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-left-group {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            gap: 10px;
+            order: 1;
+        }
+
+        .header-left-group .logo-container {
+            display: flex;
+            align-items: center;
+            margin-right: 10px;
+        }
+
+        .header-left-group .logo-container img {
+            max-width: 45px;
+            height: auto;
+            margin-right: 8px;
+            border-radius: 8px;
+        }
+
+        .header-left-group h1 {
+            color: var(--color-tertiary); /* Creamy white text on primary header */
+            font-size: 22px;
+            text-transform: uppercase;
+            font-weight: 700;
+            white-space: nowrap;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .header-right-icon {
+            color: var(--color-tertiary); /* Creamy white icon on primary header */
+            font-size: 32px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            order: 3;
+            margin-left: auto;
+        }
+
+        .header-right-icon:hover {
+            color: var(--color-secondary); /* Light Beige on hover */
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            margin: 0 auto;
+            min-width: 280px;
+            order: 2;
+            background-color: var(--color-accent); /* Muted Green background for nav bar */
+            padding: 0 20px;
+            border-radius: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+            color: var(--color-tertiary); /* Creamy white text on green background */
+            font-weight: 600;
+            font-size: 18px;
+            padding: 8px 0;
+            transition: color 0.3s ease, border-bottom 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--color-secondary); /* Light Beige underline on hover */
+            transition: width 0.3s ease-out;
+        }
+
+        nav ul li a:hover {
+            color: var(--color-secondary); /* Light Beige text on hover */
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: var(--color-tertiary); /* Creamy white lines for menu toggle */
+            border-radius: 5px;
+            transition: all 0.3s linear;
+            transform-origin: 1px;
+        }
+
+        .menu-toggle.open span:nth-child(1) {
+            transform: rotate(45deg);
+        }
+        .menu-toggle.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.open span:nth-child(3) {
+            transform: rotate(-45deg);
+        }
+
+        .menu-toggle:hover span {
+            background-color: var(--color-secondary); /* Light Beige on hover */
+        }
+
+        /* Form-specific styles */
+        .form-container {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 40px;
+            background-color: var(--color-tertiary); /* Creamy white background for form */
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-title {
+            text-align: center;
+            color: var(--color-primary); /* Muted Terracotta for form title */
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--color-text-dark); /* Dark Charcoal for labels */
+            font-size: 17px;
+        }
+
+        form input[type="text"],
+        form input[type="email"],
+        form input[type="number"],
+        form input[type="datetime-local"],
+        form input[type="date"],
+        form input[type="time"],
+        form input[type="file"],
+        form select {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--color-secondary); /* Light Beige border */
+            border-radius: 8px;
+            font-size: 16px;
+            color: var(--color-text-dark);
+            background-color: var(--color-tertiary); /* Creamy white input background */
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        form input[type="text"]:focus,
+        form input[type="email"]:focus,
+        form input[type="number"]:focus,
+        form input[type="datetime-local"]:focus,
+        form input[type="date"]:focus,
+        form input[type="time"]:focus,
+        form input[type="file"]:focus,
+        form select:focus {
+            outline: none;
+            border-color: var(--color-accent); /* Muted Green focus border */
+            box-shadow: 0 0 0 3px rgba(112, 123, 109, 0.2); /* Soft shadow on focus */
+        }
+
+        form .form-section {
+            border: 1px solid var(--color-secondary); /* Light Beige border for sections */
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            background-color: var(--color-tertiary); /* Creamy white section background */
+        }
+
+        #zakatTotalDisplay {
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            font-size: 20px;
+            color: var(--color-text-dark);
+        }
+
+        #zakatTotal {
+            color: var(--color-primary); /* Muted Terracotta for total amount */
+            font-weight: 700;
+            font-size: 24px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .submit-btn, .back-btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: center;
+            flex-grow: 1; /* Allow buttons to grow */
+            margin: 0 10px; /* Space between buttons */
+        }
+
+        .submit-btn {
+            background-color: var(--color-accent); /* Muted Green for submit button */
+            color: var(--color-tertiary); /* Creamy white text on green */
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .submit-btn:hover {
+            background-color: var(--color-secondary); /* Light Beige on hover */
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .back-btn {
+            background-color: transparent;
+            color: var(--color-primary); /* Muted Terracotta for back button text */
+            border: 2px solid var(--color-primary); /* Muted Terracotta border */
+            box-shadow: none;
+        }
+
+        .back-btn:hover {
+            background-color: var(--color-primary); /* Muted Terracotta background on hover */
+            color: var(--color-tertiary); /* Creamy white text on hover */
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Mobile responsiveness for form */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+            .header-left-group {
+                width: auto;
+                margin-bottom: 10px;
+            }
+            .header-left-group h1 {
+                font-size: 18px;
+            }
+            .menu-toggle {
+                display: flex;
+                order: 3;
+                position: static;
+                margin-left: auto;
+            }
+            .header-right-icon {
+                order: 2;
+                font-size: 26px;
+                margin-left: 10px;
+            }
+            nav {
+                width: 100%;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease-in-out;
+                background-color: var(--color-accent);
+                padding: 0 20px;
+                order: 4;
+                justify-content: center;
+                margin: 0 auto;
+                border-radius: 0;
+            }
+            nav.open {
+                max-height: 300px;
+                padding: 10px 20px;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                padding-bottom: 15px;
+                width: 100%;
+            }
+            nav ul li a {
+                padding: 10px 0;
+                font-size: 18px;
+                width: 100%;
+                text-align: center;
+                color: var(--color-tertiary);
+            }
+            nav ul li a:hover {
+                color: var(--color-secondary);
+            }
+
+            .form-container {
+                margin: 30px 15px;
+                padding: 25px;
+            }
+            .form-title {
+                font-size: 30px;
+                margin-bottom: 25px;
+            }
+            form label {
+                font-size: 16px;
+            }
+            form input, form select {
+                padding: 10px 12px;
+                font-size: 15px;
+                margin-bottom: 18px;
+            }
+            .form-section {
+                padding: 20px;
+                margin-bottom: 25px;
+            }
+            #zakatTotalDisplay {
+                font-size: 18px;
+            }
+            #zakatTotal {
+                font-size: 22px;
+            }
+            .form-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .submit-btn, .back-btn {
+                width: 100%;
+                margin: 0;
+                padding: 12px 20px;
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 10px 15px;
+            }
+            .header-left-group h1 {
+                font-size: 16px;
+            }
+            .header-right-icon {
+                font-size: 24px;
+            }
+            .menu-toggle {
+                width: 25px;
+                height: 20px;
+            }
+            nav.open {
+                max-height: 250px;
+            }
+            .form-title {
+                font-size: 26px;
+            }
+            form label {
+                font-size: 15px;
+            }
+            form input, form select {
+                font-size: 14px;
+            }
+        }
+
+        footer {
+            background-color: var(--color-primary); /* Muted Terracotta footer */
+            color: var(--color-tertiary); /* Creamy white text on primary footer */
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        footer p {
+            margin: 8px 0;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        footer .social-links {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        footer .social-links a {
+            color: var(--color-tertiary); 
+            font-size: 22px;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        footer .social-links a:hover {
+            color: var(--color-secondary); 
+        }
+    </style>
+    {% load static %}
+</head>
+<body>
+    <header>
+        <div class="header-left-group">
+            <div class="logo-container">
+                <img src="{% static 'logo.png' %}" alt="Rizq4Ummah Logo">
+                <img src="{% static 'mbtklogo.png' %}" alt="MBTK Logo">
+            </div>
+            <h1>Rizq4Ummah</h1>
+        </div>
+
+        <nav id="main-nav">
+            <ul>
+                <li><a href="{% url 'mainpage' %}">Home</a></li>
+                <li><a href="{% url 'registerinfa' %}">Infa'</a></li>
+                <li><a href="{% url 'registerqurban' %}">Qurban</a></li>
+            </ul>
+        </nav>
+
+        <a href="{% url 'login' %}" class="header-right-icon" aria-label="Go to login page">
+            <span class="material-symbols-outlined">person</span>
+        </a>
+
+        <button class="menu-toggle" aria-label="Toggle navigation menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <div class="form-container">
+        <h1 class="form-title">Infa' Registration</h1>
+        <form action="{% url 'submit_infa' %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label for="userIC">Donor IC</label>
+            <input type="text" id="userIC" name="userIC" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" name="phone" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="donationType">Donation Type:</label>
+            <select id="donationType" name="donationType">
+                <option value="">-- Select --</option>
+                <option value="zakat">Zakat</option>
+                <option value="general">General Donation</option>
+                <option value="iftar">Meal for Iftar</option>
+            </select>
+
+            <div id="zakatSection" class="form-section" style="display:none">
+                <label for="akadType">Akad Type:</label>
+                <select id="akadType" name="akadType">
+                    <option value="Face-to-Face">Face-to-Face</option>
+                    <option value="Online">Online</option>
+                </select>
+
+                <label for="akadDate">Akad Date & Time:</label>
+                <input type="datetime-local" id="akadDate" name="akadDate">
+
+                <label for="amount">Amount:</label>
+                <select id="amount" name="amount">
+                    <option value="7">RM7</option>
+                    <option value="15">RM15</option>
+                    <option value="22">RM22</option>
+                </select>
+
+                <label for="numberOfPeople">Number of Persons:</label>
+                <input type="number" id="numberOfPeople" name="numberOfPeople">
+
+                <div id="zakatTotalDisplay">
+                    <strong>Total Zakat: RM <span id="zakatTotal">0.00</span></strong>
+                </div>
+
+                <label for="zakat_proof">Upload Proof:</label>
+                <input type="file" id="zakat_proof" name="zakat_proof">
+            </div>
+
+            <div id="generalSection" class="form-section" style="display:none">
+                <label for="recipientType">Recipient:</label>
+                <select id="recipientType" name="recipientType">
+                    <option value="">-- Select Type --</option>
+                    <option value="B40">B40</option>
+                    <option value="Orphans">Orphans</option>
+                    <option value="Single Mom">Single Mom</option>
+                    <option value="Asnaf">Asnaf</option>
+                    <option value="Refugees">Refugees</option>
+                    <option value="Muallaf">Muallaf</option>
+                    <option value="OKU">OKU</option>
+                </select>
+
+                <label for="amountOfMoney">Amount (RM):</label>
+                <input type="number" id="amountOfMoney" name="amountOfMoney">
+
+                <label for="general_proof">Upload Proof:</label>
+                <input type="file" id="general_proof" name="general_proof">
+            </div>
+
+            <div id="iftarSection" class="form-section" style="display:none">
+                <label for="iftar_type">Iftar Type:</label>
+                <select id="iftar_type" name="iftar_type">
+                    <option value="">-- Select --</option>
+                    <option value="Food">Food</option>
+                    <option value="Money">Money</option>
+                </select>
+
+                <label for="sponsor_meal_date">Meal Date:</label>
+                <input type="date" id="sponsor_meal_date" name="sponsor_meal_date">
+
+                <div id="foodDetails" style="display:none">
+                    <label for="meal_name">Meal Name:</label>
+                    <input type="text" id="meal_name" name="meal_name">
+
+                    <label for="ingredients">Ingredients:</label>
+                    <input type="text" id="ingredients" name="ingredients">
+
+                    <label for="meal_type">Meal Type:</label>
+                    <select id="meal_type" name="meal_type">
+                        <option value="" disabled selected>Select a meal type</option>
+                        <option value="Main Course">Main Course</option>
+                        <option value="Dessert">Dessert</option>
+                        <option value="Appetizer">Appetizer</option>
+                        <option value="Beverage">Beverage</option>
+                        <option value="Snack">Snack</option>
+                    </select>
+
+                    <label for="packaging_type">Packaging Type:</label>
+                    <select id="packaging_type" name="packaging_type">
+                        <option value="" disabled selected>Select a packaging type</option>
+                        <option value="Polystyrene">Polystyrene</option>
+                        <option value="Paper Box">Paper Box</option>
+                        <option value="Plastic Container">Plastic Container</option>
+                        <option value="Eco-friendly Packaging">Eco-friendly Packaging</option>
+                        <option value="Banana Leaf">Banana Leaf</option>
+                    </select>
+
+                    <label for="delivery_type">Delivery Type:</label>
+                    <select id="delivery_type" name="delivery_type">
+                        <option value="Self">Self</option>
+                        <option value="Mosque">Mosque</option>
+                    </select>
+
+                    <label for="delivery_time">Delivery Time:</label>
+                    <input type="time" id="delivery_time" name="delivery_time">
+
+                    <div id="mosqueLocation" style="display:none;">
+                        <label for="location">Location:</label>
+                        <input type="text" id="location" name="location">
+                    </div>
+                </div>
+
+                <div id="moneyDetails" style="display:none">
+                    <label for="money_amount">Donation Amount (RM):</label>
+                    <input type="number" id="money_amount" name="money_amount">
+
+                    <label for="iftar_proof">Upload Proof:</label>
+                    <input type="file" id="iftar_proof" name="iftar_proof">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="{% url 'mainpage' %}" class="back-btn">Go Back</a>
+                <button type="submit" class="submit-btn">Submit Registration</button>
+            </div>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Ramadhan & Qurban Management System | All rights reserved.</p>
+        <div class="footer-info">
+            <p>Made by ITPro Solution Sdn Bhd</p>
+            <p>Managed by Masjid Bandar Teknologi Kajang</p>
+            <p>Contact: info@itprosolution.com</p>
+        </div>
+        <div class="social-links">
+            <a href="https://www.facebook.com/itprosolution" target="_blank"><span class="material-symbols-outlined">facebook</span></a>
+            <a href="https://twitter.com/itprosolution" target="_blank"><span class="material-symbols-outlined">X</span></a>
+            <a href="https://www.instagram.com/itprosolution" target="_blank"><span class="material-symbols-outlined">instagram</span></a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const mainNav = document.getElementById('main-nav');
+
+            menuToggle.addEventListener('click', () => {
+                mainNav.classList.toggle('open');
+                menuToggle.classList.toggle('open');
+            });
+
+            mainNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        mainNav.classList.remove('open');
+                        menuToggle.classList.remove('open');
+                    }
+                });
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) {
+                    mainNav.classList.remove('open');
+                    menuToggle.classList.remove('open');
+                }
+            });
+
+            const zakatAmountSelect = document.getElementById('amount');
+            const numberOfPeopleInput = document.getElementById('numberOfPeople');
+            const zakatTotalSpan = document.getElementById('zakatTotal');
+
+            function updateZakatTotal() {
+                const amount = parseFloat(zakatAmountSelect.value || 0);
+                const people = parseInt(numberOfPeopleInput.value || 0);
+                if (!isNaN(amount) && !isNaN(people)) {
+                    zakatTotalSpan.textContent = (amount * people).toFixed(2);
+                } else {
+                    zakatTotalSpan.textContent = '0.00';
+                }
+            }
+
+            zakatAmountSelect.addEventListener('change', updateZakatTotal);
+            numberOfPeopleInput.addEventListener('input', updateZakatTotal);
+            updateZakatTotal();
+
+            document.getElementById('donationType').addEventListener('change', showSection);
+            document.getElementById('iftar_type').addEventListener('change', toggleIftarOptions);
+            document.getElementById('delivery_type').addEventListener('change', toggleLocationField);
+
+            showSection();
+            toggleIftarOptions();
+            toggleLocationField();
+        });
+
+        function showSection() {
+            document.getElementById('zakatSection').style.display = 'none';
+            document.getElementById('generalSection').style.display = 'none';
+            document.getElementById('iftarSection').style.display = 'none';
+
+            const type = document.getElementById('donationType').value;
+            if (type === 'zakat') {
+                document.getElementById('zakatSection').style.display = 'block';
+            } else if (type === 'general') {
+                document.getElementById('generalSection').style.display = 'block';
+            } else if (type === 'iftar') {
+                document.getElementById('iftarSection').style.display = 'block';
+            }
+        }
+
+        function toggleIftarOptions() {
+            const type = document.getElementById('iftar_type').value;
+            const foodDetails = document.getElementById('foodDetails');
+            const moneyDetails = document.getElementById('moneyDetails');
+
+            foodDetails.style.display = 'none';
+            moneyDetails.style.display = 'none';
+
+            // Remove 'required' from all proofs first
+            document.getElementById('zakat_proof').removeAttribute('required');
+            document.getElementById('general_proof').removeAttribute('required');
+            document.getElementById('iftar_proof').removeAttribute('required');
+
+            // Then apply 'required' based on the active donation type
+            const donationType = document.getElementById('donationType').value;
+            if (donationType === 'zakat') {
+                document.getElementById('zakat_proof').setAttribute('required', 'required');
+            } else if (donationType === 'general') {
+                document.getElementById('general_proof').setAttribute('required', 'required');
+            } else if (donationType === 'iftar' && type === 'Money') {
+                document.getElementById('iftar_proof').setAttribute('required', 'required');
+            }
+
+            if (type === 'Food') {
+                foodDetails.style.display = 'block';
+            } else if (type === 'Money') {
+                moneyDetails.style.display = 'block';
+            }
+        }
+
+        function toggleLocationField() {
+            const deliveryType = document.getElementById('delivery_type').value;
+            const locationDiv = document.getElementById('mosqueLocation');
+            locationDiv.style.display = (deliveryType === 'Mosque') ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>

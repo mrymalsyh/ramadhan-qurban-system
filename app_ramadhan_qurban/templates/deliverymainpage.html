@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mainpage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #d8c0cb;
+      color: #48293d;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .app-wrapper {
+      display: flex;
+      flex-grow: 1;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    #sidebar {
+      width: 270px;
+      background-color: #45304d;
+      color: white;
+      padding: 20px 0;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      transition: width 0.3s ease, transform 0.3s ease;
+      flex-shrink: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+      z-index: 1000;
+    }
+
+    #sidebar.collapsed {
+      width: 60px;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      padding: 10px 20px 30px 20px;
+      white-space: nowrap;
+      justify-content: space-between;
+    }
+
+    #sidebar.collapsed .sidebar-header {
+      justify-content: center;
+      padding: 10px 10px 30px;
+    }
+
+    .sidebar-header .logo-icon {
+      background-color: #506f8a;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-right: 15px;
+    }
+
+    #sidebar.collapsed .sidebar-header .logo-icon {
+      margin-right: 0;
+    }
+
+    .sidebar-header .app-name {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    #sidebar.collapsed .sidebar-header .app-name {
+      display: none;
+    }
+
+    .sidebar-toggle-desktop-btn {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      font-size: 1.5rem;
+      padding: 5px;
+      line-height: 1;
+      transition: transform 0.3s ease, color 0.3s ease;
+      margin-left: auto; 
+    }
+
+    .sidebar-toggle-desktop-btn:hover {
+      color: white;
+    }
+
+    #sidebar.collapsed .sidebar-toggle-desktop-btn .material-symbols-outlined {
+      transform: rotate(180deg);
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex-grow: 1;
+    }
+
+    .sidebar-nav li a {
+      display: flex;
+      align-items: center;
+      padding: 12px 20px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1rem;
+      font-weight: 500;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      white-space: nowrap;
+    }
+
+    #sidebar.collapsed .sidebar-nav li a {
+      justify-content: center;
+      padding: 12px 0;
+    }
+
+    .sidebar-nav li a .material-symbols-outlined {
+      margin-right: 15px;
+      font-size: 1.4rem;
+    }
+
+    #sidebar.collapsed .sidebar-nav li a .material-symbols-outlined {
+      margin-right: 0;
+    }
+
+    .sidebar-nav li a .nav-text {
+      transition: opacity 0.3s ease, width 0.3s ease;
+    }
+
+    #sidebar.collapsed .sidebar-nav li a .nav-text {
+      opacity: 0;
+      width: 0;
+      overflow: hidden;
+    }
+
+    .sidebar-nav li a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .sidebar-nav li.active a {
+      background-color: #48293d;
+      color: white;
+      font-weight: 600;
+      border-left: 5px solid #aadbe3;
+      padding-left: 15px;
+    }
+
+    #sidebar.collapsed .sidebar-nav li.active a {
+      border-left: none;
+      border-top: 3px solid #aadbe3;
+      padding-left: 0;
+    }
+
+    .sidebar-footer {
+      padding: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      white-space: nowrap;
+    }
+
+    #sidebar.collapsed .sidebar-footer {
+      padding: 20px 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .sidebar-footer a {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .sidebar-footer a .material-symbols-outlined {
+      margin-right: 15px;
+      font-size: 1.3rem;
+    }
+
+    #sidebar.collapsed .sidebar-footer a .material-symbols-outlined {
+      margin-right: 0;
+    }
+
+    #sidebar.collapsed .sidebar-footer .nav-text {
+      display: none;
+    }
+
+    .sidebar-footer a:hover {
+      color: white;
+    }
+
+    .main-content-area {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      background-color: #d8c0cb;
+      padding: 0 40px;
+      transition: padding 0.3s ease;
+    }
+
+    #top-bar {
+      background-color: #ffffff;
+      padding: 15px 30px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin: 40px 0 0 0;
+      border-radius: 12px;
+      flex-shrink: 0;
+      width: 100%;
+      max-width: 1400px;
+      align-self: center;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+    }
+
+    #sidebar-mobile-toggle-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #48293d;
+      margin-right: 20px;
+      display: none;
+    }
+
+    .page-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #48293d;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .top-action-item {
+      color: #666;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      font-size: 1.2rem;
+      transition: color 0.3s ease;
+    }
+
+    .top-action-item:hover {
+      color: #506f8a;
+    }
+
+    .user-profile-dropdown {
+      position: relative; /* Keep relative for dropdown content positioning */
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      padding: 5px 0;
+    }
+
+    .user-profile-dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .user-avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 10px;
+      border: 2px solid #e0e0e0;
+    }
+
+    .user-name {
+      font-weight: 500;
+      color: #48293d;
+      margin-right: 5px;
+    }
+
+    .dropdown-arrow {
+      font-size: 1.2rem;
+      color: #666;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #fff;
+      min-width: 160px;
+      box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+      z-index: 100;
+      top: 100%;
+      right: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .dropdown-content a {
+      color: #48293d;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      font-size: 0.9rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #f2f2f2;
+    }
+
+    .page-main-heading {
+      text-align: center;
+      color: #48293d;
+      margin-top: 40px;
+      margin-bottom: 20px;
+      font-weight: 700;
+      font-size: 2.5rem;
+      line-height: 1.2;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+      width: 100%;
+      max-width: 1400px;
+      align-self: center;
+    }
+
+    /* This container is no longer needed as the user-profile-dropdown is back in top-bar */
+    .welcome-message-container {
+      display: none; /* Hide this container */
+    }
+
+    .main-content {
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      padding: 30px;
+      width: 100%;
+      max-width: 1000px;
+      text-align: center;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 40px;
+      align-self: center;
+    }
+
+    .main-content h2 {
+      color: #48293d;
+      margin-bottom: 20px;
+    }
+
+    .main-content p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #555;
+      max-width: 700px;
+      margin: 10px auto;
+    }
+
+    @media (max-width: 1024px) {
+      #sidebar {
+        width: 60px;
+      }
+      .sidebar-header .app-name {
+        display: none;
+      }
+      .sidebar-header {
+        padding: 10px 10px 30px;
+        justify-content: center;
+      }
+      .sidebar-header .logo-icon {
+        margin-right: 0;
+      }
+      .sidebar-toggle-desktop-btn {
+        margin-left: 0;
+        position: absolute;
+        top: 20px;
+        right: -10px;
+      }
+      .sidebar-nav li a .nav-text,
+      .sidebar-footer .nav-text {
+        display: none;
+      }
+      .sidebar-nav li a,
+      .sidebar-footer a {
+        justify-content: center;
+        padding: 12px 0;
+      }
+      .sidebar-nav li a .material-symbols-outlined,
+      .sidebar-footer a .material-symbols-outlined {
+        margin-right: 0;
+      }
+      .sidebar-nav li.active a {
+        border-left: none;
+        border-top: 3px solid #aadbe3;
+        padding-left: 0;
+      }
+      .sidebar-footer {
+        padding: 20px 0;
+      }
+      .main-content-area {
+        padding: 0 20px;
+      }
+      #top-bar {
+        padding: 15px 20px;
+      }
+      /* .welcome-message-container is hidden, no need to adjust its padding */
+    }
+
+    @media (max-width: 768px) {
+      #sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 220px;
+        transform: translateX(-100%);
+        box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+        transition: transform 0.3s ease;
+      }
+      #sidebar.collapsed {
+        transform: translateX(-100%);
+      }
+      #sidebar.show {
+        transform: translateX(0);
+      }
+      #sidebar-mobile-toggle-btn {
+        display: block;
+      }
+      .sidebar-toggle-desktop-btn {
+        display: none;
+      }
+      #top-bar {
+        margin-top: 20px;
+      }
+      .page-main-heading {
+        margin-top: 30px;
+        font-size: 2rem;
+      }
+      .main-content-area {
+        padding: 0 15px;
+        position: relative;
+      }
+      .main-content-area.overlay::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.4);
+        z-index: 999;
+      }
+      .top-bar-right {
+        gap: 10px;
+      }
+      /* .welcome-message-container is hidden, no need to adjust its padding */
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+      #top-bar {
+        padding: 10px 15px;
+        margin-top: 15px;
+      }
+      .page-title {
+        font-size: 1.1rem;
+      }
+      .top-action-item {
+        font-size: 1rem;
+      }
+      .user-name {
+        display: none;
+      }
+      .user-avatar {
+        width: 30px;
+        height: 30px;
+      }
+      .main-content {
+        padding: 20px;
+      }
+      .main-content p {
+        font-size: 0.95rem;
+      }
+    }
+    @media (max-width: 1024px) {
+      #sidebar {
+        width: 60px;
+      }
+      .sidebar-header .app-name {
+        display: none;
+      }
+      .sidebar-header {
+        padding: 10px 10px 30px;
+        justify-content: center;
+      }
+      .sidebar-header .logo-icon {
+        margin-right: 0;
+      }
+      .sidebar-toggle-desktop-btn {
+        margin-left: 0;
+        position: absolute;
+        top: 20px;
+        right: -10px;
+      }
+      .sidebar-nav li a .nav-text,
+      .sidebar-footer .nav-text {
+        display: none;
+      }
+      .sidebar-nav li a,
+      .sidebar-footer a {
+        justify-content: center;
+        padding: 12px 0;
+      }
+      .sidebar-nav li a .material-symbols-outlined,
+      .sidebar-footer a .material-symbols-outlined {
+        margin-right: 0;
+      }
+      .sidebar-nav li.active a {
+        border-left: none;
+        border-top: 3px solid #aadbe3;
+        padding-left: 0;
+      }
+      .sidebar-footer {
+        padding: 20px 0;
+      }
+      .main-content-area {
+        padding: 0 20px;
+      }
+      #top-bar {
+        padding: 15px 20px;
+      }
+      .summary-charts-container,
+      .charts-container {
+        flex-direction: column;
+      }
+      .summary-section,
+      .chart-section {
+        margin-right: 0;
+        margin-bottom: 25px;
+      }
+      .pending-reviews-warning {
+        width: calc(100% - 20px); /* Adjust width for padding */
+        padding: 15px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 220px;
+        transform: translateX(-100%);
+        box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+        transition: transform 0.3s ease;
+      }
+      #sidebar.collapsed {
+        transform: translateX(-100%);
+      }
+      #sidebar.show {
+        transform: translateX(0);
+      }
+      #sidebar-mobile-toggle-btn {
+        display: block;
+      }
+      .sidebar-toggle-desktop-btn {
+        display: none;
+      }
+      #top-bar {
+        margin-top: 20px;
+      }
+      .page-main-heading {
+        margin-top: 30px;
+        font-size: 2rem;
+      }
+      .main-content-area {
+        padding: 0 15px;
+        position: relative;
+      }
+      .main-content-area.overlay::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.4);
+        z-index: 999;
+      }
+      .top-bar-right {
+        gap: 10px;
+      }
+      .pending-reviews-warning {
+        width: calc(100% - 15px); /* Adjust width for padding */
+        padding: 12px;
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+      #top-bar {
+        padding: 10px 15px;
+        margin-top: 15px;
+      }
+      .page-title {
+        font-size: 1.1rem;
+      }
+      .top-action-item {
+        font-size: 1rem;
+      }
+      .user-name {
+        display: none;
+      }
+      .user-avatar {
+        width: 30px;
+        height: 30px;
+      }
+      .main-content {
+        padding: 20px;
+      }
+      .main-content p {
+        font-size: 0.95rem;
+      }
+      .pending-reviews-warning {
+        font-size: 1rem;
+        padding: 10px;
+      }
+    }
+    .summary-section {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+    .summary-section h2, .summary-section h3 {
+      color: #48293d;
+      margin-bottom: 10px;
+    }
+    .summary-section ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    .summary-section li {
+      padding: 6px 0;
+      font-size: 1rem;
+      color: #333;
+    }
+
+    .summary-charts-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        width: 100%;
+        margin-bottom: 30px;
+    }
+
+    .main-content .summary-section {
+        background: linear-gradient(135deg, #f0e6e8, #ffe0e6);
+        border-radius: 15px;
+        padding: 25px 30px;
+        margin-bottom: 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        text-align: left;
+        border: none;
+        flex: 1;
+        min-width: 300px;
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+    .main-content .summary-section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .main-content .summary-section h2,
+    .main-content .summary-section h3 {
+        color: #6a053c;
+        margin-bottom: 15px;
+        font-size: 1.5rem;
+        font-weight: 700;
+        border-bottom: 2px solid #ffccdd;
+        padding-bottom: 10px;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .main-content .summary-section ul {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .main-content .summary-section li {
+        padding: 12px 0;
+        font-size: 1.1rem;
+        color: #333;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        transition: background-color 0.1s ease;
+    }
+
+    .main-content .summary-section li:last-child {
+        border-bottom: none;
+    }
+
+    .main-content .summary-section li:nth-child(even) {
+        background-color: rgba(255, 255, 255, 0.3);
+        border-radius: 5px;
+        padding-left: 10px;
+        padding-right: 10px;
+        margin: 0 -10px;
+    }
+
+    .main-content .summary-section li strong {
+        color: #48293d;
+        font-weight: 700;
+        margin-right: 15px;
+    }
+
+    .main-content .summary-section h3 + ul li {
+        padding: 10px 0;
+        font-size: 1.05rem;
+    }
+
+    .charts-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .charts-container .chart-section {
+        margin-top: 0;
+        margin-bottom: 0;
+        flex: 1;
+        min-width: 400px;
+    }
+
+    .pending-reviews-warning {
+        background: linear-gradient(45deg, #ff6b6b, #ee4035); 
+        color: white;
+        padding: 20px 25px;
+        border-radius: 15px;
+        margin-bottom: 30px; 
+        text-decoration: none;
+        width: 100%;
+        max-width: 960px; 
+        align-self: center; 
+        box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4); 
+        display: flex;
+        align-items: center;
+        justify-content: center; 
+        font-size: 1.3rem;
+        font-weight: 700;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        letter-spacing: 0.5px;
+        animation: pulse 2s infinite ease-in-out; 
+        cursor: pointer; 
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+    .pending-reviews-warning:hover {
+        transform: scale(1.01); 
+        box-shadow: 0 12px 30px rgba(255, 107, 107, 0.6);
+    }
+
+    .pending-reviews-warning .material-symbols-outlined {
+        font-size: 2.2rem; 
+        margin-right: 15px;
+        color: #ffda00; 
+        animation: shake 0.8s infinite alternate; 
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.02); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes shake {
+        0% { transform: rotate(0deg); }
+        25% { transform: rotate(5deg); }
+        50% { transform: rotate(-5deg); }
+        75% { transform: rotate(5deg); }
+        100% { transform: rotate(0deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <span class="logo-icon">R</span>
+        <span class="app-name">Rizq4Ummah</span>
+        <button id="sidebar-desktop-toggle-btn" class="sidebar-toggle-desktop-btn">
+          <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+      </div>
+      <ul class="sidebar-nav">
+        <li class="active"><a href="{% url 'deliverymainpage' %}"><span class="material-symbols-outlined">dashboard</span> <span class="nav-text">Dashboard</span></a></li>
+        <li class="{% if task_id %}{% endif %}">
+          {% if task_id %}
+            <a href="{% url 'currenttask' task_id %}">
+              <span class="material-symbols-outlined">assignment</span>
+              <span class="nav-text">Current Task</span>
+            </a>
+          {% else %}
+            <a href="#" style="pointer-events: none; opacity: 0.5;">
+              <span class="material-symbols-outlined">assignment</span>
+              <span class="nav-text">Current Task</span>
+            </a>
+          {% endif %}
+        </li>
+        <li><a href="{% url 'taskstatus' %}"><span class="material-symbols-outlined">check_circle</span> <span class="nav-text">Task Status</span></a></li>
+        <li>
+          {% if task and task.review_status != "Complete" %}
+            <a href="#" style="pointer-events: none; opacity: 0.5;">
+              <span class="material-symbols-outlined">add_task</span>
+              <span class="nav-text">New Task</span>
+            </a>
+          {% else %}
+            <a href="{% url 'newtask' %}">
+              <span class="material-symbols-outlined">add_task</span>
+              <span class="nav-text">New Task</span>
+            </a>
+          {% endif %}
+        </li>
+        <li><a href="{% url 'taskhistory' %}"><span class="material-symbols-outlined">history</span> <span class="nav-text">Task History</span></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <a href="{% url 'logoutdelivery' %}"><span class="material-symbols-outlined">logout</span> <span class="nav-text">Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="main-content-area" id="main-content-area">
+      <header id="top-bar">
+        <div class="top-bar-left">
+          <button id="sidebar-mobile-toggle-btn" class="top-bar-toggle-btn">☰</button>
+          <span class="page-title">Dashboard Overview</span>
+        </div>
+        <div class="top-bar-right">
+          <div class="user-profile-dropdown">
+            <img src="https://via.placeholder.com/30/cccccc/ffffff?text=U" alt="User Avatar" class="user-avatar">
+            <span class="user-name">Welcome, {{ request.session.name }}!</span>
+          </div>
+        </div>
+      </header>
+
+      <h1 class="page-main-heading">Delivery Worker Dashboard</h1>
+
+      <div class="main-content">
+        <h2>Welcome, Distributor!</h2>
+        <p>This is your central control panel. From here, you can manage all aspects of the Qurban system, including user accounts, recipient assignments, system configurations, and generate various reports.</p>
+        <p>Use the navigation system to access different administrative sections. Your actions here have a significant impact on the system's operations.</p>
+        
+        {% if reviews_pending > 0 %}
+        <a href="{% url 'newtask' %}" class="pending-reviews-warning">
+          <span class="material-symbols-outlined">warning</span>
+          You have {{ reviews_pending }} New Tasks Available!
+        </a>
+        {% endif %}<br>
+
+        <div class="summary-charts-container">
+          <div class="summary-section">
+            <h2>System Summary</h2>
+            <ul>
+              <li><strong>Total Donors:</strong> {{ total_donors }}</li>
+              <li><strong>Total Committee Members:</strong> {{ total_committee }}</li>
+              <li><strong>Total Recipients:</strong> {{ total_recipients }}</li>
+            </ul>
+          </div>
+          <div class="summary-section">
+            <h3>Committee Role Distribution</h3>
+            <ul>
+              {% for item in role_distribution %}
+                <li>{{ item.role }}: {{ item.count }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+        
+        <div>
+        {% if task_id %}
+          <div class="task-card">
+            <h3>Ongoing Task</h3>
+            <p>Task ID: {{ task_id }}</p>
+            <a href="{% url 'currenttask' task_id %}">View Task</a>
+          </div>
+        {% else %}
+          <div class="no-task">
+            <p>No active task assigned yet.</p>
+          </div>
+        {% endif %}
+      </div>
+        <p style="font-style: italic; color: #888;">"The greatest responsibility is to serve with integrity."</p>
+      </div>
+      
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sidebar = document.getElementById('sidebar');
+      const mobileToggleBtn = document.getElementById('sidebar-mobile-toggle-btn');
+      const desktopToggleBtn = document.getElementById('sidebar-desktop-toggle-btn');
+      const mainContentArea = document.getElementById('main-content-area');
+
+      const applyDesktopCollapsedState = () => {
+        if (window.innerWidth <= 1024 && window.innerWidth > 768) {
+          sidebar.classList.add('collapsed');
+        } else if (window.innerWidth > 1024) {
+          sidebar.classList.remove('collapsed');
+        }
+      };
+
+      const handleMobileToggle = () => {
+        sidebar.classList.toggle('show');
+        mainContentArea.classList.toggle('overlay');
+      };
+
+      const handleDesktopToggle = () => {
+        sidebar.classList.toggle('collapsed');
+      };
+
+      // Initial state on page load
+      applyDesktopCollapsedState();
+      if (window.innerWidth <= 768) {
+          sidebar.classList.remove('collapsed');
+      }
+
+
+      // Event Listeners
+      if (mobileToggleBtn) {
+        mobileToggleBtn.addEventListener('click', handleMobileToggle);
+      }
+
+      if (desktopToggleBtn) {
+        desktopToggleBtn.addEventListener('click', handleDesktopToggle);
+      }
+
+      // Close mobile sidebar if clicking outside
+      mainContentArea.addEventListener('click', (event) => {
+        if (window.innerWidth <= 768 && sidebar.classList.contains('show')) {
+          if (!sidebar.contains(event.target) && (!mobileToggleBtn || !mobileToggleBtn.contains(event.target))) {
+            sidebar.classList.remove('show');
+            mainContentArea.classList.remove('overlay');
+          }
+        }
+      });
+
+      // Adjust sidebar state on window resize
+      window.addEventListener('resize', () => {
+        if (window.innerWidth <= 768) {
+          sidebar.classList.remove('collapsed');
+          if (sidebar.classList.contains('show')) {
+            sidebar.style.transform = 'translateX(0)';
+          } else {
+            sidebar.style.transform = 'translateX(-100%)';
+          }
+          mainContentArea.classList.remove('overlay');
+        } else {
+          sidebar.classList.remove('show');
+          sidebar.style.transform = 'translateX(0)';
+          mainContentArea.classList.remove('overlay');
+          applyDesktopCollapsedState();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
+
+
+

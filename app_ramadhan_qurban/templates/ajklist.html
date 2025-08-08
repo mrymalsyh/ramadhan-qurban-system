@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Committee Members List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        :root {
+            --primary-color: #45304d;
+            --secondary-color: #506f8a;
+            --accent-color: #aadbe3;
+            --background-color: #d8c0cb;
+            --text-color: #48293d;
+            --light-text-color: rgba(255, 255, 255, 0.8);
+            --light-hover-color: rgba(255, 255, 255, 0.1);
+            --white: #ffffff;
+            --shadow-light: rgba(0,0,0,0.05);
+            --shadow-medium: rgba(0,0,0,0.1);
+            --shadow-dark: rgba(0,0,0,0.2);
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .app-wrapper {
+            display: flex;
+            flex-grow: 1;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        #sidebar {
+            width: 270px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 20px 0;
+            box-shadow: 2px 0 10px var(--shadow-medium);
+            display: flex;
+            flex-direction: column;
+            transition: width 0.3s ease, transform 0.3s ease;
+            flex-shrink: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+            z-index: 1000;
+        }
+
+        #sidebar.collapsed {
+            width: 60px;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            padding: 10px 20px 30px 20px;
+            white-space: nowrap;
+            justify-content: space-between;
+        }
+
+        #sidebar.collapsed .sidebar-header {
+            justify-content: center;
+            padding: 10px 10px 30px;
+        }
+
+        .sidebar-header .logo-icon {
+            background-color: var(--secondary-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-right: 15px;
+        }
+
+        #sidebar.collapsed .sidebar-header .logo-icon {
+            margin-right: 0;
+        }
+
+        .sidebar-header .app-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        #sidebar.collapsed .sidebar-header .app-name {
+            display: none;
+        }
+
+        .sidebar-toggle-desktop-btn {
+            background: none;
+            border: none;
+            color: var(--light-text-color);
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 5px;
+            line-height: 1;
+            transition: transform 0.3s ease, color 0.3s ease;
+            margin-left: auto;
+        }
+
+        .sidebar-toggle-desktop-btn:hover {
+            color: var(--white);
+        }
+
+        #sidebar.collapsed .sidebar-toggle-desktop-btn .material-symbols-outlined {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .sidebar-nav li a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--light-text-color);
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        #sidebar.collapsed .sidebar-nav li a {
+            justify-content: center;
+            padding: 12px 0;
+        }
+
+        .sidebar-nav li a .material-symbols-outlined {
+            margin-right: 15px;
+            font-size: 1.4rem;
+        }
+
+        #sidebar.collapsed .sidebar-nav li a .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .sidebar-nav li a .nav-text {
+            transition: opacity 0.3s ease, width 0.3s ease;
+        }
+
+        #sidebar.collapsed .sidebar-nav li a .nav-text {
+            opacity: 0;
+            width: 0;
+            overflow: hidden;
+        }
+
+        .sidebar-nav li a:hover {
+            background-color: var(--light-hover-color);
+            color: var(--white);
+        }
+
+        .sidebar-nav li.active a {
+            background-color: #48293d;
+            color: var(--white);
+            font-weight: 600;
+            border-left: 5px solid var(--accent-color);
+            padding-left: 15px;
+        }
+
+        #sidebar.collapsed .sidebar-nav li.active a {
+            border-left: none;
+            border-top: 3px solid var(--accent-color);
+            padding-left: 0;
+        }
+        .sidebar-dropdown-menu {
+            list-style: none;
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-dropdown.open .sidebar-dropdown-menu {
+            max-height: 200px;
+        }
+
+        .sidebar-dropdown-menu li a {
+            padding: 10px 20px 10px 45px;
+            font-size: 0.9rem;
+            color: var(--light-text-color);
+        }
+
+        #sidebar.collapsed .sidebar-dropdown-menu li a {
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        .sidebar-dropdown-menu li a:hover {
+            background-color: var(--light-hover-color);
+            color: var(--white);
+        }
+
+        .sidebar-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--light-text-color);
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            white-space: nowrap;
+            justify-content: space-between;
+        }
+
+        #sidebar.collapsed .sidebar-dropdown-toggle {
+            justify-content: center;
+            padding: 12px 0;
+        }
+
+        .sidebar-dropdown-toggle .material-symbols-outlined {
+            margin-right: 15px;
+            font-size: 1.4rem;
+        }
+
+        #sidebar.collapsed .sidebar-dropdown-toggle .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        .sidebar-dropdown-toggle .nav-text {
+            transition: opacity 0.3s ease, width 0.3s ease;
+        }
+
+        #sidebar.collapsed .sidebar-dropdown-toggle .nav-text {
+            opacity: 0;
+            width: 0;
+            overflow: hidden;
+        }
+
+        .sidebar-dropdown-toggle .dropdown-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        #sidebar.collapsed .sidebar-dropdown-toggle .dropdown-icon {
+            display: none;
+        }
+
+        .sidebar-dropdown.open .sidebar-dropdown-toggle .dropdown-icon {
+            transform: rotate(90deg);
+        }
+
+
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            white-space: nowrap;
+        }
+
+        #sidebar.collapsed .sidebar-footer {
+            padding: 20px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .sidebar-footer a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--light-text-color);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .sidebar-footer a .material-symbols-outlined {
+            margin-right: 15px;
+            font-size: 1.3rem;
+        }
+
+        #sidebar.collapsed .sidebar-footer a .material-symbols-outlined {
+            margin-right: 0;
+        }
+
+        #sidebar.collapsed .sidebar-footer .nav-text {
+            display: none;
+        }
+
+        .sidebar-footer a:hover {
+            color: var(--white);
+        }
+
+        .main-content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            background-color: var(--background-color);
+            padding: 0 40px;
+            transition: padding 0.3s ease;
+        }
+
+        #top-bar {
+            background-color: var(--white);
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px var(--shadow-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 40px 0 0 0;
+            border-radius: 12px;
+            flex-shrink: 0;
+            width: 100%;
+            max-width: 1400px;
+            align-self: center;
+        }
+
+        .top-bar-left {
+            display: flex;
+            align-items: center;
+        }
+
+        #sidebar-mobile-toggle-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+            margin-right: 20px;
+            display: none;
+        }
+
+        .page-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .top-action-item {
+            color: #666;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .top-action-item:hover {
+            color: var(--secondary-color);
+        }
+
+        .user-profile-dropdown {
+            position: relative;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 5px 0;
+        }
+
+        .user-profile-dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 10px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: var(--text-color);
+            margin-right: 5px;
+        }
+
+        .dropdown-arrow {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--white);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px var(--shadow-dark);
+            z-index: 100;
+            top: 100%;
+            right: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .dropdown-content a {
+            color: var(--text-color);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px var(--shadow-medium);
+            padding: 30px;
+            width: 100%;
+            max-width: 1200px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 40px;
+            align-self: center;
+            box-sizing: border-box;
+            margin-top: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        table thead tr {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: left;
+        }
+
+        table th, table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table th {
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+        }
+
+        table tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        table tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .infa-row.active, .qurban-row.active, .recipient-row.active, .committee-row.active {
+            background-color: #e3ebec;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            color: white;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            user-select: none;
+        }
+
+        .btn-update {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-update:hover {
+            background-color: #405c74;
+            transform: translateY(-2px);
+        }
+
+        .btn-delete {
+            background-color: #d9534f;
+        }
+
+        .btn-delete:hover {
+            background-color: #c9302c;
+            transform: translateY(-2px);
+        }
+
+        .infa-details-row, .qurban-details-row, .recipient-details-row, .committee-details-row {
+            display: none;
+            width: 100%;
+        }
+
+        .infa-details-content, .qurban-details-content, .recipient-details-content, .committee-details-content {
+            background-color: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.05);
+            color: var(--text-color);
+            font-size: 0.95rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 30px;
+            justify-content: space-between;
+        }
+
+        .infa-details-content div, .qurban-details-content div, .recipient-details-content div, .committee-details-content div {
+            flex: 1 1 calc(33% - 20px);
+            min-width: 180px;
+            box-sizing: border-box;
+        }
+
+        .infa-details-content strong, .qurban-details-content strong, .recipient-details-content strong, .committee-details-content strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 3px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .detail-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            padding: 5px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            width: 30px;
+            height: 30px;
+            margin-right: 5px;
+        }
+
+        .detail-toggle-btn:hover {
+            background-color: rgba(0,0,0,0.05);
+            transform: translateY(-1px);
+        }
+
+        .detail-toggle-btn .material-symbols-outlined {
+            font-size: 1.2rem;
+            transition: transform 0.2s ease;
+        }
+
+        .infa-row.active .detail-toggle-btn .material-symbols-outlined,
+        .qurban-row.active .detail-toggle-btn .material-symbols-outlined,
+        .recipient-row.active .detail-toggle-btn .material-symbols-outlined,
+        .committee-row.active .detail-toggle-btn .material-symbols-outlined {
+            transform: rotate(180deg);
+        }
+
+
+        @media (max-width: 1024px) {
+            #sidebar {
+                width: 60px;
+            }
+            .sidebar-header .app-name {
+                display: none;
+            }
+            .sidebar-header {
+                padding: 10px 10px 30px;
+                justify-content: center;
+            }
+            .sidebar-header .logo-icon {
+                margin-right: 0;
+            }
+            .sidebar-toggle-desktop-btn {
+                margin-left: 0;
+                position: absolute;
+                top: 20px;
+                right: -10px;
+            }
+            #sidebar.collapsed .sidebar-toggle-desktop-btn .material-symbols-outlined {
+                transform: rotate(180deg);
+            }
+            .sidebar-nav li a .nav-text,
+            .sidebar-footer .nav-text {
+                display: none;
+            }
+            .sidebar-nav li a,
+            .sidebar-footer a {
+                justify-content: center;
+                padding: 12px 0;
+            }
+            .sidebar-nav li a .material-symbols-outlined,
+            .sidebar-footer a .material-symbols-outlined {
+                margin-right: 0;
+            }
+            .sidebar-nav li.active a {
+                border-left: none;
+                border-top: 3px solid var(--accent-color);
+                padding-left: 0;
+            }
+            .sidebar-footer {
+                padding: 20px 0;
+            }
+            .sidebar-dropdown-toggle .nav-text {
+                opacity: 0;
+                width: 0;
+                overflow: hidden;
+            }
+            .sidebar-dropdown-toggle .dropdown-icon {
+                display: none;
+            }
+            .sidebar-dropdown-toggle {
+                justify-content: center;
+                padding: 12px 0;
+            }
+            .sidebar-dropdown-toggle .material-symbols-outlined {
+                margin-right: 0;
+            }
+            .sidebar-dropdown-menu li a {
+                padding: 10px 0;
+                justify-content: center;
+            }
+            .main-content-area {
+                padding: 0 20px;
+            }
+            #top-bar {
+                padding: 15px 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100%;
+                width: 220px;
+                transform: translateX(-100%);
+                box-shadow: 5px 0 15px var(--shadow-dark);
+                transition: transform 0.3s ease;
+            }
+            #sidebar.collapsed {
+                transform: translateX(-100%);
+            }
+            #sidebar.show {
+                transform: translateX(0);
+            }
+            #sidebar-mobile-toggle-btn {
+                display: block;
+            }
+            .sidebar-toggle-desktop-btn {
+                display: none;
+            }
+            #top-bar {
+                margin-top: 20px;
+            }
+            h1 {
+                margin-top: 30px;
+                font-size: 2rem;
+            }
+            .main-content-area {
+                padding: 0 15px;
+                position: relative;
+            }
+            .main-content-area.overlay::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.4);
+                z-index: 999;
+            }
+            .top-bar-right {
+                gap: 10px;
+            }
+            .container {
+                margin-top: 20px;
+                margin-bottom: 20px;
+                padding: 20px;
+                max-width: 100%;
+            }
+            h2 {
+                font-size: 1.5rem;
+                margin-top: 30px;
+            }
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+
+            tr {
+                border: 1px solid #eee;
+                margin-bottom: 10px;
+                border-radius: 8px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            }
+
+            td {
+                border: none;
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+            }
+
+            td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                width: 45%;
+                padding-left: 15px;
+                font-weight: bold;
+                text-align: left;
+                white-space: nowrap;
+            }
+            .infa-details-row td, .qurban-details-row td, .recipient-details-row td, .committee-details-row td {
+                padding-left: 20px;
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+                margin-bottom: 20px;
+            }
+            #top-bar {
+                padding: 10px 15px;
+                margin-top: 15px;
+            }
+            .page-title {
+                font-size: 1.1rem;
+            }
+            .top-action-item {
+                font-size: 1rem;
+            }
+            .user-name {
+                display: none;
+            }
+            .user-avatar {
+                width: 30px;
+                height: 30px;
+            }
+            .container {
+                padding: 15px;
+            }
+            h2 {
+                font-size: 1.3rem;
+            }
+            td::before {
+                width: 40%;
+                padding-left: 10px;
+            }
+        }
+
+        .message.success {
+            background-color: #e3ebec;
+            color: #48293d;
+            border: 1px solid #aadbe3;
+            padding: 14px 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 16px;
+            font-weight: 500;
+            box-shadow: 0 2px 6px rgba(58, 90, 64, 0.1);
+            text-align: center;
+        }
+
+        .donation-info-message {
+            background-color: #aadbe3;
+            color: #45304d;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .role-badge { 
+            background-color: transparent;
+            color: var(--text-color);
+            padding: 0;
+            border-radius: 0;
+            font-size: inherit;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+        .add-committee-container {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 25px;
+            padding-right: 15px;
+            box-sizing: border-box;
+        }
+
+        .btn-add-committee {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-add-committee:hover {
+            background-color: #3b2841;
+            transform: translateY(-2px);
+        }
+
+        .filters {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            font-size: 1rem;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filters label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .filters select {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: var(--white);
+            cursor: pointer;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .filters select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(80, 111, 138, 0.2);
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-icon">R</span>
+                <span class="app-name">Rizq4Ummah</span>
+                <button id="sidebar-desktop-toggle-btn" class="sidebar-toggle-desktop-btn">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </button>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="{% url 'adminmainpage' %}"><span class="material-symbols-outlined">dashboard</span> <span class="nav-text">Dashboard</span></a></li>
+                <li><a href="{% url 'displayinfa' %}"><span class="material-symbols-outlined">payments</span> <span class="nav-text">Infa List</span></a></li>
+                <li><a href="{% url 'displayrecipient' %}"><span class="material-symbols-outlined">groups</span> <span class="nav-text">Recipients</span></a></li>
+                <li class="active"><a href="{% url 'displayajk' %}"><span class="material-symbols-outlined">person</span> <span class="nav-text">Committee List</span></a></li>
+                <li><a href="{% url 'displayqurban' %}"><span class="material-symbols-outlined">pets</span>  <span class="nav-text">Qurban List</span></a></li>
+                <li><a href="{% url 'reportinfa' %}"><span class="material-symbols-outlined">description</span> <span class="nav-text">Infa Reports</span></a></li>
+                <li><a href="{% url 'reportqurban' %}"><span class="material-symbols-outlined">summarize</span> <span class="nav-text">Qurban Reports</span></a></li>
+                <li><a href="{% url 'recipientmatching' %}"><span class="material-symbols-outlined">select_check_box</span> <span class="nav-text">Matching</span></a></li>
+                <li><a href="{% url 'reviewtask' %}"><span class="material-symbols-outlined">rate_review</span> <span class="nav-text">Task Review</span></a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="{% url 'logoutadmin' %}"><span class="material-symbols-outlined">logout</span> <span class="nav-text">Logout</span></a>
+            </div>
+        </aside>
+
+        <div class="main-content-area" id="main-content-area">
+            <header id="top-bar">
+                <div class="top-bar-left">
+                    <button id="sidebar-mobile-toggle-btn" class="top-bar-toggle-btn">&#9776;</button>
+                    <span class="page-title">Committee Members List</span>
+                </div>
+                <div class="top-bar-right">
+                    <div class="user-profile-dropdown">
+                        <img src="https://via.placeholder.com/30/cccccc/ffffff?text=U" alt="User Avatar" class="user-avatar">
+                        <span class="user-name">Welcome, {{ request.session.name }}!</span>
+                    </div>
+                </div>
+            </header>
+
+            {% if messages %}
+                    {% for message in messages %}
+                        <div class="message success">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+            <div class="container">
+                <h1>Committee Members</h1>
+                <div class="add-committee-container">
+                    <a href="{% url 'addajk' %}" class="btn-add-committee">
+                        <span class="material-symbols-outlined">add</span>
+                        Add Committee
+                    </a>
+                </div>
+
+                <div class="filters">
+                    <label for="filter">Filter by Role: </label>
+                    <select id="filter" onchange="filterTable()">
+                        <option value="All">All</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Ramadhan Committee">Ramadhan Committee</option>
+                        <option value="Qurban Committee">Qurban Committee</option>
+                        <option value="Delivery Worker">Delivery Worker</option>
+                    </select>
+                </div>
+
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Name</th>
+                            <th>User IC</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for member in members %}
+                        <tr class="committee-row">
+                            <td data-label="Role"><span class="role-badge">{{ member.role }}</span></td>
+                            <td data-label="Name">{{ member.name }}</td>
+                            <td data-label="User IC">{{ member.useric }}</td>
+                            <td data-label="Phone">{{ member.phone }}</td>
+                            <td data-label="Email">{{ member.email }}</td>
+                            <td data-label="Actions">
+                                <div class="btn-group">
+                                    <button type="button" class="detail-toggle-btn">
+                                        <span class="material-symbols-outlined">expand_more</span>
+                                    </button>
+                                    <a href="{% url 'updateajk' member.useric %}" class="btn btn-update">Update</a>
+                                    <a href="{% url 'confirmdeleteajk' member.useric %}" class="btn btn-delete">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="committee-details-row">
+                            <td colspan="6">
+                                <div class="committee-details-content">
+                                    <div><strong>Age:</strong> {{ member.age }}</div>
+                                    <div><strong>Password:</strong> {{ member.password }}</div>
+                                    <div><strong>Address:</strong> {{ member.address|default:"N/A" }}</div>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="9" style="text-align: center; color: #555; font-size: 1.1rem;">No committee members found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterTable() {
+            const selectedRole = document.getElementById('filter').value;
+            const rows = document.querySelectorAll('table tbody .committee-row');
+
+            rows.forEach(row => {
+                const role = row.querySelector('.role-badge').textContent.trim();
+                const detailsRow = row.nextElementSibling;
+
+                if (selectedRole === 'All' || role === selectedRole) {
+                    row.style.display = '';
+                    if (detailsRow && detailsRow.classList.contains('committee-details-row')) {
+                        detailsRow.style.display = 'none';
+                    }
+                } else {
+                    row.style.display = 'none';
+                    if (detailsRow && detailsRow.classList.contains('committee-details-row')) {
+                        detailsRow.style.display = 'none';
+                    }
+                }
+                row.classList.remove('active');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('sidebar');
+            const mobileToggleBtn = document.getElementById('sidebar-mobile-toggle-btn');
+            const desktopToggleBtn = document.getElementById('sidebar-desktop-toggle-btn');
+            const mainContentArea = document.getElementById('main-content-area');
+
+            const isMobile = () => window.innerWidth <= 768;
+            const isTablet = () => window.innerWidth <= 1024 && window.innerWidth > 768;
+
+            const setSidebarState = () => {
+                if (isMobile()) {
+                    sidebar.classList.remove('collapsed');
+                    if (!sidebar.classList.contains('show')) {
+                        sidebar.style.transform = 'translateX(-100%)';
+                    }
+                    desktopToggleBtn.style.display = 'none';
+                    mobileToggleBtn.style.display = 'block';
+                } else if (isTablet()) {
+                    sidebar.classList.add('collapsed');
+                    sidebar.style.transform = 'translateX(0)';
+                    desktopToggleBtn.style.display = 'block';
+                    mobileToggleBtn.style.display = 'none';
+                } else {
+                    sidebar.classList.remove('collapsed');
+                    sidebar.style.transform = 'translateX(0)';
+                    desktopToggleBtn.style.display = 'block';
+                    mobileToggleBtn.style.display = 'none';
+                }
+                mainContentArea.classList.remove('overlay');
+                sidebar.classList.remove('show');
+            };
+
+            if (mobileToggleBtn) {
+                mobileToggleBtn.addEventListener('click', () => {
+                    sidebar.classList.toggle('show');
+                    mainContentArea.classList.toggle('overlay');
+                });
+            }
+
+            if (desktopToggleBtn) {
+                desktopToggleBtn.addEventListener('click', () => {
+                    sidebar.classList.toggle('collapsed');
+                });
+            }
+
+            mainContentArea.addEventListener('click', (event) => {
+                if (isMobile() && sidebar.classList.contains('show')) {
+                    if (!sidebar.contains(event.target) && !mobileToggleBtn.contains(event.target)) {
+                        sidebar.classList.remove('show');
+                        mainContentArea.classList.remove('overlay');
+                    }
+                }
+            });
+
+            window.addEventListener('resize', setSidebarState);
+            setSidebarState();
+
+            document.querySelectorAll('.detail-toggle-btn').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    const row = button.closest('.committee-row');
+                    const detailRow = row.nextElementSibling;
+
+                    if (detailRow && detailRow.classList.contains('committee-details-row')) {
+                        const isCurrentlyVisible = detailRow.style.display === 'table-row';
+
+                        document.querySelectorAll('.committee-details-row').forEach(tr => {
+                            tr.style.display = 'none';
+                        });
+                        document.querySelectorAll('.committee-row').forEach(tr => {
+                            tr.classList.remove('active');
+                        });
+
+                        if (!isCurrentlyVisible) {
+                            detailRow.style.display = 'table-row';
+                            row.classList.add('active');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+
+
+</body>
+</html>

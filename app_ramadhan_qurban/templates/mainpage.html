@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramadhan & Qurban Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    <style>
+        :root {
+            --color-primary: #bf897f;
+            --color-secondary: #dac2b2;
+            --color-tertiary: #f7f2e0;
+            --color-accent: #707b6d;
+            --color-text-dark: #3a3d3a;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes slideInFromRight {
+            0% { transform: translateX(50px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInFromLeft {
+            0% { transform: translateX(-50px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+            50% { transform: scale(1.03); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); }
+            100% { transform: scale(1); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+        }
+
+        /* New animation for glowing text */
+        @keyframes glowingText {
+            0% {
+                text-shadow: 0 0 5px var(--color-primary), 0 0 10px var(--color-primary), 0 0 15px var(--color-primary), 0 0 20px var(--color-primary);
+            }
+            50% {
+                text-shadow: 0 0 15px var(--color-accent), 0 0 25px var(--color-accent), 0 0 35px var(--color-accent), 0 0 45px var(--color-accent);
+            }
+            100% {
+                text-shadow: 0 0 5px var(--color-primary), 0 0 10px var(--color-primary), 0 0 15px var(--color-primary), 0 0 20px var(--color-primary);
+            }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-tertiary);
+            color: var(--color-text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            animation: fadeIn 1s ease-in;
+        }
+
+        header {
+            background-color: var(--color-primary);
+            padding: 15px 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-left-group {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            gap: 10px;
+            order: 1;
+        }
+
+        .header-left-group .logo-container {
+            display: flex;
+            align-items: center;
+            margin-right: 10px;
+        }
+
+        .header-left-group .logo-container img {
+            max-width: 45px;
+            height: auto;
+            margin-right: 8px;
+            border-radius: 8px;
+        }
+
+        .header-left-group h1 {
+            color: var(--color-tertiary);
+            font-size: 22px;
+            text-transform: uppercase;
+            font-weight: 700;
+            white-space: nowrap;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .header-right-icon {
+            color: var(--color-tertiary);
+            font-size: 32px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            order: 3;
+            margin-left: auto;
+        }
+
+        .header-right-icon:hover {
+            color: var(--color-secondary);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            margin: 0 auto;
+            min-width: 280px;
+            order: 2;
+            background-color: var(--color-accent);
+            padding: 0 20px;
+            border-radius: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+            color: var(--color-tertiary);
+            font-weight: 600;
+            font-size: 18px;
+            padding: 8px 0;
+            transition: color 0.3s ease, border-bottom 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--color-secondary);
+            transition: width 0.3s ease-out;
+        }
+
+        nav ul li a:hover {
+            color: var(--color-secondary);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: var(--color-tertiary);
+            border-radius: 5px;
+            transition: all 0.3s linear;
+            transform-origin: 1px;
+        }
+
+        .menu-toggle.open span:nth-child(1) {
+            transform: rotate(45deg);
+        }
+        .menu-toggle.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.open span:nth-child(3) {
+            transform: rotate(-45deg);
+        }
+
+        .menu-toggle:hover span {
+            background-color: var(--color-secondary);
+        }
+
+        .content-section {
+            padding: 80px 20px;
+            text-align: center;
+            color: var(--color-text-dark);
+        }
+
+        .content-section.bg-light {
+            background-color: var(--color-tertiary);
+            box-shadow: inset 0 -5px 10px rgba(0,0,0,0.05);
+        }
+
+        .content-section.bg-alternate {
+            background-color: var(--color-secondary);
+            color: var(--color-text-dark);
+        }
+
+        .content-section > div {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .content-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin-bottom: 40px;
+        }
+
+        .content-section h2 {
+            color: var(--color-primary);
+            font-size: 42px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.08);
+        }
+
+        .content-section p {
+            font-size: 19px;
+            color: var(--color-text-dark);
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .choose-services-section {
+            text-align: center;
+            padding: 80px 20px;
+            background-color: var(--color-tertiary);
+        }
+
+        .choose-services-section > p {
+            font-size: 20px;
+            color: var(--color-text-dark);
+            margin-bottom: 50px;
+            font-weight: 600;
+        }
+
+        .choose-services-section .services-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .choose-services-section .infa,
+        .choose-services-section .qurban {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 450px;
+            background-color: var(--color-tertiary);
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            padding: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .choose-services-section .infa:hover,
+        .choose-services-section .qurban:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+        }
+
+        .choose-services-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .choose-services-section .btn {
+            background-color: var(--color-accent);
+            color: var(--color-tertiary);
+            padding: 15px 40px;
+            font-size: 20px;
+            text-decoration: none;
+            border-radius: 35px;
+            display: inline-block;
+            margin-top: 20px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            font-weight: 600;
+        }
+
+        .choose-services-section .btn:hover {
+            background-color: var(--color-secondary);
+            transform: translateY(-3px);
+        }
+
+        footer {
+            background-color: var(--color-primary);
+            color: var(--color-tertiary);
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        footer p {
+            margin: 8px 0;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        footer .social-links {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        footer .social-links a {
+            color: var(--color-tertiary);
+            font-size: 22px;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        footer .social-links a:hover {
+            color: var(--color-secondary);
+        }
+
+        @media (max-width: 1024px) {
+            header {
+                padding: 15px 25px;
+            }
+            .header-left-group .logo-container img {
+                max-width: 40px;
+            }
+            .header-left-group h1 {
+                font-size: 20px;
+            }
+            .header-right-icon {
+                font-size: 28px;
+            }
+            nav ul {
+                gap: 25px;
+            }
+            nav ul li a {
+                font-size: 17px;
+            }
+            .content-section h2 {
+                font-size: 38px;
+            }
+            .content-section p {
+                font-size: 18px;
+            }
+            .choose-services-section > p {
+                font-size: 18px;
+            }
+            .choose-services-section .services-container {
+                gap: 30px;
+            }
+            .choose-services-section .infa,
+            .choose-services-section .qurban {
+                padding: 25px;
+            }
+            .choose-services-section .btn {
+                padding: 12px 30px;
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-wrap: wrap;
+                padding: 15px 20px;
+                justify-content: space-between;
+            }
+
+            .header-left-group {
+                order: 1;
+                width: auto;
+                margin-bottom: 10px;
+            }
+            .header-left-group h1 {
+                font-size: 18px;
+            }
+            .menu-toggle {
+                display: flex;
+                order: 3;
+                position: static;
+                margin-left: auto;
+            }
+            .header-right-icon {
+                order: 2;
+                font-size: 26px;
+                margin-left: 10px;
+            }
+
+            nav {
+                width: 100%;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease-in-out;
+                background-color: var(--color-accent);
+                padding: 0 20px;
+                order: 4;
+                justify-content: center;
+                margin: 0 auto;
+                border-radius: 0;
+            }
+            nav.open {
+                max-height: 300px;
+                padding: 10px 20px;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                padding-bottom: 15px;
+                width: 100%;
+                text-align: center;
+            }
+            nav ul li a {
+                padding: 10px 0;
+                font-size: 18px;
+                width: 100%;
+                text-align: center;
+                color: var(--color-tertiary);
+            }
+            nav ul li a:hover {
+                color: var(--color-secondary);
+            }
+            .content-section {
+                padding: 60px 15px;
+            }
+            .content-section img {
+                margin-bottom: 30px;
+            }
+            .content-section h2 {
+                font-size: 32px;
+            }
+            .content-section p {
+                font-size: 17px;
+            }
+            .choose-services-section {
+                padding: 60px 15px;
+            }
+            .choose-services-section > p {
+                font-size: 17px;
+                margin-bottom: 40px;
+            }
+            .choose-services-section .services-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+            }
+            .choose-services-section .infa,
+            .choose-services-section .qurban {
+                max-width: 90%;
+                padding: 20px;
+            }
+            .choose-services-section .btn {
+                padding: 10px 25px;
+                font-size: 16px;
+            }
+            footer {
+                padding: 30px 15px;
+            }
+            footer p {
+                font-size: 14px;
+            }
+            footer .social-links a {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 10px 15px;
+            }
+            .header-left-group .logo-container img {
+                max-width: 40px;
+            }
+            .header-left-group h1 {
+                font-size: 16px;
+            }
+            .header-right-icon {
+                font-size: 24px;
+            }
+            .menu-toggle {
+                width: 25px;
+                height: 20px;
+            }
+            nav.open {
+                max-height: 250px;
+            }
+            .content-section h2 {
+                font-size: 28px;
+            }
+            .content-section p {
+                font-size: 16px;
+            }
+            .choose-services-section > p {
+                font-size: 16px;
+            }
+            .choose-services-section .services-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+            }
+            .choose-services-section .infa,
+            .choose-services-section .qurban {
+                max-width: 90%;
+                padding: 20px;
+            }
+            .choose-services-section .btn {
+                padding: 10px 25px;
+                font-size: 16px;
+            }
+            footer {
+                padding: 30px 15px;
+            }
+            footer p {
+                font-size: 14px;
+            }
+            footer .social-links a {
+                font-size: 18px;
+            }
+        }
+
+        #hadith-container blockquote {
+            background: var(--color-tertiary);
+            border-left: 5px solid var(--color-primary);
+            padding: 20px;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        #hadith-container p {
+            font-size: 16px;
+            color: var(--color-text-dark);
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .solat-section {
+            background-color: var(--color-secondary);
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: inset 0 5px 10px rgba(0,0,0,0.05);
+        }
+
+        #solat-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--color-tertiary);
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            padding: 30px;
+            color: var(--color-text-dark);
+        }
+
+        #solat-container h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--color-primary);
+            text-transform: uppercase;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        #solat-container .material-symbols-outlined {
+            font-size: 32px;
+            color: var(--color-accent);
+        }
+
+        #solat-container ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            justify-content: center;
+        }
+
+        #solat-container li {
+            font-size: 18px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--color-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #solat-container li:last-child {
+            border-bottom: none;
+        }
+
+        #solat-container strong {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .qurban-info-section, .zakat-info-section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .qurban-info-section {
+            background-color: var(--color-tertiary);
+        }
+
+        .zakat-info-section {
+            background-color: var(--color-secondary);
+        }
+
+        .qurban-info-section h2, .zakat-info-section h2 {
+            font-size: 38px;
+            color: var(--color-primary);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .qurban-grid, .zakat-grid {
+            display: grid;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .qurban-grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .zakat-grid {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .qurban-item, .zakat-item {
+            background-color: var(--color-tertiary);
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            padding: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: left;
+        }
+
+        .qurban-item:hover, .zakat-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+        }
+
+        .qurban-item img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .qurban-item h3 {
+            font-size: 24px;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .qurban-item p {
+            font-size: 18px;
+            color: var(--color-text-dark);
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .qurban-item .price {
+            font-size: 22px;
+            color: var(--color-accent);
+            font-weight: 700;
+            margin-top: auto;
+        }
+
+        .zakat-item h3 {
+            font-size: 24px;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .zakat-item p {
+            font-size: 17px;
+            color: var(--color-text-dark);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .zakat-item .price {
+            font-size: 20px;
+            color: var(--color-accent);
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .qurban-info-section h2, .zakat-info-section h2 {
+                font-size: 32px;
+            }
+            .qurban-grid, .zakat-grid {
+                grid-template-columns: 1fr;
+            }
+            .qurban-item, .zakat-item {
+                padding: 20px;
+            }
+            .qurban-item img {
+                height: 180px;
+            }
+            .qurban-item h3, .zakat-item h3 {
+                font-size: 22px;
+            }
+            .qurban-item p, .zakat-item p {
+                font-size: 16px;
+            }
+            .qurban-item .price, .zakat-item .price {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .qurban-info-section h2, .zakat-info-section h2 {
+                font-size: 28px;
+            }
+            .qurban-item img {
+                height: 150px;
+            }
+            .qurban-item h3, .zakat-item h3 {
+                font-size: 20px;
+            }
+            .qurban-item p, .zakat-item p {
+                font-size: 15px;
+            }
+            .qurban-item .price, .zakat-item .price {
+                font-size: 18px;
+            }
+        }
+
+        .zakat-item img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .date-display {
+            background-color: var(--color-secondary);
+            padding: 15px 20px;
+            margin-top: 0;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--color-text-dark);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .countdown-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 40px 20px;
+            background-color: var(--color-tertiary);
+        }
+
+        .countdown-section h2 {
+            font-size: 36px;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .countdown-box {
+            background-color: var(--color-secondary);
+            color: var(--color-text-dark);
+            padding: 25px 35px;
+            border-radius: 10px;
+            font-size: 22px;
+            font-weight: 600;
+            min-width: 280px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        .countdown-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .holy-month-countdown-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 40px;
+            padding: 80px 20px;
+            background-color: var(--color-tertiary);
+        }
+
+        .holy-month-image-div {
+            flex: 1;
+            min-width: 300px;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .holy-month-image-div img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin-bottom: 40px;
+        }
+
+        .holy-month-text-centered {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .holy-month-text-centered h2 {
+            color: var(--color-primary);
+            font-size: 42px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.08);
+            animation: glowingText 3s infinite alternate ease-in-out; /* Applied animation */
+        }
+
+        .holy-month-text-centered p {
+            font-size: 19px;
+            color: var(--color-text-dark);
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .holy-month-bottom-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 40px;
+            width: 100%;
+        }
+
+        .holy-month-countdown {
+            flex: 1;
+            min-width: 280px;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 30px;
+            background-color: var(--color-secondary);
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            justify-content: center;
+        }
+
+        .holy-month-countdown h2 {
+            font-size: 30px;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .holy-month-countdown .countdown-box {
+            width: 100%;
+            background-color: var(--color-tertiary);
+            color: var(--color-text-dark);
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .hadith-content-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .hadith-text-container {
+            flex-grow: 1;
+            max-width: 1200px;
+            text-align: center;
+            animation: fadeIn 1s ease-in forwards;
+        }
+
+        .solat-content-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .solat-image {
+            flex-shrink: 0;
+            width: 400px;
+            height: 400px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            animation: slideInFromLeft 1s ease-out forwards;
+        }
+
+        .solat-text-container {
+            flex-grow: 1;
+            max-width: 800px;
+            text-align: center;
+            animation: fadeIn 1s ease-in forwards;
+        }
+
+        @media (max-width: 1024px) {
+            .holy-month-countdown-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .holy-month-countdown {
+                margin-top: 40px;
+                width: 80%;
+            }
+            .hadith-content-wrapper, .solat-content-wrapper {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .hadith-text-container {
+                 max-width: 90%;
+            }
+            .solat-image {
+                width: 300px;
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .date-display {
+                font-size: 20px;
+            }
+            .countdown-section h2 {
+                font-size: 30px;
+            }
+            .countdown-box {
+                font-size: 18px;
+                padding: 20px 30px;
+            }
+            .holy-month-text-centered h2 {
+                font-size: 32px;
+            }
+            .holy-month-text-centered p {
+                font-size: 17px;
+            }
+            .holy-month-countdown {
+                width: 90%;
+            }
+            .holy-month-countdown h2 {
+                font-size: 26px;
+            }
+            .holy-month-countdown .countdown-box {
+                font-size: 18px;
+            }
+            .solat-image {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .date-display {
+                font-size: 18px;
+                padding: 10px 15px;
+            }
+            .countdown-section h2 {
+                font-size: 24px;
+            }
+            .countdown-box {
+                font-size: 16px;
+                padding: 15px 20px;
+            }
+            .holy-month-text-centered h2 {
+                font-size: 28px;
+            }
+            .holy-month-text-centered p {
+                font-size: 16px;
+            }
+            .holy-month-countdown h2 {
+                font-size: 22px;
+            }
+            .holy-month-countdown .countdown-box {
+                font-size: 16px;
+                padding: 15px;
+            }
+            .solat-image {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+    {% load static %}
+</head>
+<body>
+    <header>
+        <div class="header-left-group">
+            <div class="logo-container">
+                <img src="{% static 'logo.png' %}" alt="Rizq4Ummah Logo">
+                <img src="{% static 'mbtklogo.png' %}" alt="MBTK Logo">
+            </div>
+            <h1>Rizq4Ummah</h1>
+        </div>
+
+        <nav id="main-nav">
+            <ul>
+                <li><a href="{% url 'mainpage' %}">Home</a></li>
+                <li><a href="{% url 'registerinfa' %}">Infa'</a></li>
+                <li><a href="{% url 'registerqurban' %}">Qurban</a></li>
+            </ul>
+        </nav>
+
+        <a href="{% url 'login' %}" class="header-right-icon" aria-label="Go to login page">
+            <span class="material-symbols-outlined">
+                person
+            </span>
+        </a>
+
+        <button class="menu-toggle" aria-label="Toggle navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <div id="hijri-date" class="date-display">Loading Hijri date...</div>
+
+    <section class="holy-month-countdown-container">
+        <div class="holy-month-text-centered">
+            <h2>The Holy Month of The Year is Coming!</h2>
+            <p>With Rizq4Ummah, participate in charitable acts during the blessed month of Ramadhan and the sacred event of Qurban with ease.</p>
+        </div>
+        <div class="holy-month-bottom-row">
+            <div class="holy-month-image-div">
+                <img src="{% static 'mbtk.jpg' %}" alt="Masjid Bandar Teknologi Kajang">
+            </div>
+            <div class="holy-month-countdown">
+                <h2>Countdown to Ramadhan & Qurban</h2>
+                <div id="ramadhan-countdown" class="countdown-box">Loading Ramadhan countdown...</div>
+                <div id="qurban-countdown" class="countdown-box">Loading Qurban countdown...</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section bg-alternate">
+        <div class="hadith-content-wrapper">
+            <div class="hadith-text-container">
+                <h2>Today's Hadith</h2>
+                <div id="hadith-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="solat-section">
+        <div class="solat-content-wrapper">
+            <img src="{% static 'solat.jpg' %}" alt="Solat" class="solat-image">
+            <div class="solat-text-container">
+                <div id="solat-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="qurban-info-section">
+        <h2>Qurban Opportunities</h2>
+        <div class="qurban-grid">
+            <div class="qurban-item">
+                <img src="{% static 'cow.jpg' %}" alt="Qurban Cow">
+                <h3>Cow (1/7 Portion)</h3>
+                <p>Participate in a cow Qurban by contributing one-seventh of the animal. Meat will be distributed to needy families.</p>
+                <p class="price">RM 850 / share</p>
+            </div>
+            <div class="qurban-item">
+                <img src="{% static 'goat.jpg' %}" alt="Qurban Goat">
+                <h3>Goat / Sheep (Whole)</h3>
+                <p>Offer a whole goat or sheep for Qurban. The meat will be prepared and distributed to those most in need.</p>
+                <p class="price">RM 900</p>
+            </div>
+            <div class="qurban-item">
+                <img src="{% static 'camel.webp' %}" alt="Qurban Camel">
+                <h3>Camel (1/7 Portion)</h3>
+                <p>Contribute to a camel Qurban, a significant sacrifice with seven shares. Ideal for larger contributions.</p>
+                <p class="price">RM 590 / share</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="zakat-info-section">
+        <h2>Zakat Information</h2>
+        <div class="zakat-grid">
+            <div class="zakat-item">
+                <img src="{% static '7grains.webp' %}" alt="RM7 Rice">
+                <h3>RM7 — Basic Zakat Rate</h3>
+                <p>This rate is for individuals or families who regularly consume basic, local white rice—the most economical type commonly sold in Malaysia.</p>
+                <p class="price">Local white rice, SST 5%</p>
+            </div>
+            <div class="zakat-item">
+                <img src="{% static '15grains.jpg' %}" alt="RM15 Rice">
+                <h3>RM15 — Medium Zakat Rate</h3>
+                <p>This rate applies to those who regularly eat higher-quality or fragrant rice, which is either local premium or imported. It reflects the cost of better but still commonly used rice.</p>
+                <p class="price">Jasmine, Faiza, fragrant rice</p>
+            </div>
+            <div class="zakat-item">
+                <img src="{% static '22grains.jpg' %}" alt="RM22 Rice">
+                <h3>RM22 — Premium Zakat Rate</h3>
+                <p>This is the highest zakat fitrah rate, meant for those who regularly eat premium or specialty rice, such as imported long-grain or organic varieties.</p>
+                <p class="price">Basmati, Ponni, organic</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="choose-services-section">
+        <p>Choose your services and make an impact in your community today!</p>
+        <div class="services-container">
+            <div class="infa">
+                <img src="{% static 'infa.png' %}" alt="Illustration of hands giving and receiving charity">
+                <a href="{% url 'registerinfa' %}" class="btn">Register for Infa'</a>
+            </div>
+            <div class="qurban">
+                <img src="{% static 'qurban.png' %}" alt="Illustration of a sacrificial animal for Qurban">
+                <a href="{% url 'registerqurban' %}" class="btn">Register for Qurban</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Ramadhan & Qurban Management System | All rights reserved.</p>
+        <div class="footer-info">
+            <p>Made by ITPro Solution Sdn Bhd</p>
+            <p>Managed by Masjid Bandar Teknologi Kajang</p>
+            <p>Contact: info@itprosolution.com</p>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.facebook.com/itprosolution" target="_blank" aria-label="Facebook (opens in new tab)"><span class="material-symbols-outlined">facebook</span></a>
+            <a href="https://twitter.com/itprosolution" target="_blank" aria-label="Twitter (opens in new tab)"><span class="material-symbols-outlined">X</span></a>
+            <a href="https://www.instagram.com/itprosolution" target="_blank" aria-label="Instagram (opens in new tab)"><span class="material-symbols-outlined">instagram</span></a>
+        </div>
+    </footer>
+
+    <script>
+        async function fetchHadith() {
+            const urls = [
+            "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari/1.min.json",
+            "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-muslim/1.min.json",
+            "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-malik/1.min.json"
+            ];
+
+            const randomURL = urls[Math.floor(Math.random() * urls.length)];
+
+            try {
+            const res = await fetch(randomURL);
+            const data = await res.json();
+            const hadiths = data.hadiths;
+            const randomHadith = hadiths[Math.floor(Math.random() * hadiths.length)];
+
+            document.getElementById("hadith-container").innerHTML = `
+                <blockquote>${randomHadith.text}</blockquote>
+                <p><strong>Source:</strong> ${data.metadata.name}, Hadith ${randomHadith.hadithnumber}</p>
+            `;
+            } catch (err) {
+            document.getElementById("hadith-container").innerText = "Failed to load hadith.";
+            console.error(err);
+            }
+        }
+
+        async function fetchSolatTimesToday() {
+            const zone = "SGR01";
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = today.getMonth() + 1;
+            const day = today.getDate();
+
+            const apiUrl = `https://api.waktusolat.app/v2/solat/${zone}?year=${year}&month=${month}`;
+
+            try {
+                const response = await fetch(apiUrl);
+                if (!response.ok) throw new Error(`API error: ${response.status}`);
+                const data = await response.json();
+
+                const todayPrayer = data.prayers.find(item => item.day === day);
+                if (!todayPrayer) throw new Error("Today's prayer times not found for this zone and date.");
+
+                const formatTime = ts => {
+                const d = new Date(ts * 1000);
+                return d.toLocaleTimeString('en-MY', { hour: '2-digit', minute: '2-digit', hour12: true });
+                };
+
+                document.getElementById("solat-container").innerHTML = `
+                <h3><span class="material-symbols-outlined">watch</span>Waktu Solat (${zone})<br>${year}-${month}-${day}</h3>
+                <ul>
+                    <li><strong>Subuh:</strong> ${formatTime(todayPrayer.fajr)}</li>
+                    <li><strong>Syuruk:</strong> ${formatTime(todayPrayer.syuruk)}</li>
+                    <li><strong>Zohor:</strong> ${formatTime(todayPrayer.dhuhr)}</li>
+                    <li><strong>Asar:</strong> ${formatTime(todayPrayer.asr)}</li>
+                    <li><strong>Maghrib:</strong> ${formatTime(todayPrayer.maghrib)}</li>
+                    <li><strong>Isyak:</strong> ${formatTime(todayPrayer.isha)}</li>
+                </ul>
+                `;
+            } catch (error) {
+                document.getElementById("solat-container").innerText = "Failed to load solat times.";
+                console.error("Error loading solat times:", error);
+            }
+        }
+
+        async function fetchDateAndCountdowns() {
+            const today = new Date();
+            const day = String(today.getDate()).padStart(2, '0');
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const year = today.getFullYear();
+
+            try {
+                const res = await fetch(`https://api.aladhan.com/v1/gToH?date=${day}-${month}-${year}`);
+                const data = await res.json();
+                const hijri = data.data.hijri;
+                const todayHijriDay = parseInt(hijri.day);
+                const todayHijriMonth = parseInt(hijri.month.number);
+
+                const hijriMonthDays = [30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29];
+
+                function countDaysTo(targetMonth, targetDay) {
+                    let totalDays = 0;
+                    let currentMonth = todayHijriMonth;
+                    let currentDay = todayHijriDay;
+
+                    if (targetMonth > currentMonth) {
+                        totalDays += hijriMonthDays[currentMonth - 1] - currentDay;
+                        currentMonth++;
+
+                        while (currentMonth < targetMonth) {
+                            totalDays += hijriMonthDays[currentMonth - 1];
+                            currentMonth++;
+                        }
+                        totalDays += targetDay;
+                    } else if (targetMonth === currentMonth) {
+                        if (targetDay >= currentDay) {
+                            totalDays = targetDay - currentDay;
+                        } else {
+                            totalDays += hijriMonthDays[currentMonth - 1] - currentDay;
+                            currentMonth++;
+
+                            while (currentMonth <= 12) {
+                                totalDays += hijriMonthDays[currentMonth - 1];
+                                currentMonth++;
+                            }
+                            currentMonth = 1;
+                            while (currentMonth < targetMonth) {
+                                totalDays += hijriMonthDays[currentMonth - 1];
+                                currentMonth++;
+                            }
+                            totalDays += targetDay;
+                        }
+                    } else {
+                        totalDays += hijriMonthDays[currentMonth - 1] - currentDay;
+                        currentMonth++;
+
+                        while (currentMonth <= 12) {
+                            totalDays += hijriMonthDays[currentMonth - 1];
+                            currentMonth++;
+                        }
+                        currentMonth = 1;
+                        while (currentMonth < targetMonth) {
+                            totalDays += hijriMonthDays[currentMonth - 1];
+                            currentMonth++;
+                        }
+                        totalDays += targetDay;
+                    }
+                    return totalDays;
+                }
+
+                const daysToRamadhan = countDaysTo(9, 1);
+                const daysToQurban = countDaysTo(12, 10);
+
+                const ramadhanElem = document.getElementById("ramadhan-countdown");
+                const qurbanElem = document.getElementById("qurban-countdown");
+
+                ramadhanElem.innerText = `Ramadhan starts in ${daysToRamadhan} day(s)`;
+                qurbanElem.innerText = `Qurban (Eid al-Adha) is in ${daysToQurban} day(s)`;
+
+                document.getElementById('hijri-date').innerText = `Today (Hijri): ${hijri.day} ${hijri.month.en} ${hijri.year}H`;
+
+            } catch (err) {
+                console.error("Hijri date or countdown fetch error:", err);
+                document.getElementById("ramadhan-countdown").innerText = "Failed to load Ramadhan countdown.";
+                document.getElementById("qurban-countdown").innerText = "Failed to load Qurban countdown.";
+                document.getElementById("hijri-date").innerText = "Failed to load Hijri date.";
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchHadith();
+            fetchSolatTimesToday();
+            fetchDateAndCountdowns();
+
+            const menuToggle = document.querySelector('.menu-toggle');
+            const mainNav = document.getElementById('main-nav');
+
+            menuToggle.addEventListener('click', () => {
+                mainNav.classList.toggle('open');
+                menuToggle.classList.toggle('open');
+            });
+
+            mainNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        mainNav.classList.remove('open');
+                        menuToggle.classList.remove('open');
+                    }
+                });
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) {
+                    mainNav.classList.remove('open');
+                    menuToggle.classList.remove('open');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

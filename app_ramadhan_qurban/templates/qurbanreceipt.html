@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -pdf-print-spacing: compact;
+        }
+        .receipt-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 0;
+        }
+        .receipt-box {
+            border: 1px solid #eeeeee;
+            padding: 15px 20px;
+            background-color: #ffffff;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+        }
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #cccccc;
+        }
+        .receipt-header h1 {
+            margin: 0;
+            color: #333333;
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .receipt-header p {
+            font-size: 11px;
+            color: #777777;
+            margin-top: 5px;
+        }
+        .receipt-details, .receipt-content, .receipt-summary {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #cccccc;
+        }
+        .receipt-content {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .receipt-info-row, .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+        .receipt-info-row span:first-child,
+        .summary-row span:first-child {
+            color: #555555;
+        }
+        .receipt-info-row span:last-child,
+        .summary-row span:last-child {
+            font-weight: bold;
+            color: #333333;
+        }
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+        .item-details {
+            flex-grow: 1;
+            padding-right: 10px;
+        }
+        .item-details div:first-child {
+            font-weight: bold;
+            color: #333333;
+            margin-bottom: 3px;
+        }
+        .item-details div:last-child {
+            font-size: 10px;
+            color: #777777;
+            line-height: 1.3;
+        }
+        .item-price {
+            font-weight: bold;
+            white-space: nowrap;
+            color: #333333;
+        }
+        .paid-stamp {
+            text-align: center;
+            margin-top: 15px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            border-top: 1px dashed #cccccc;
+            border-bottom: 1px dashed #cccccc;
+        }
+        .paid-stamp img {
+            width: 80px;
+            height: auto;
+            opacity: 0.7;
+        }
+        .summary-row.total {
+            font-size: 16px;
+            font-weight: bold;
+            color: #28a745;
+            margin-top: 15px;
+            border-top: none;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .summary-row.total .value {
+            font-size: 18px;
+            color: #28a745;
+        }
+        .receipt-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .btn {
+            padding: 8px 15px;
+            text-decoration: none;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            display: inline-block;
+            margin: 0 5px;
+        }
+        .btn-print {
+            background: #28a745;
+        }
+        .btn-print:hover {
+            background: #218838;
+        }
+        .btn-back {
+            background: #6c757d;
+        }
+        .btn-back:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+<div class="receipt-container">
+    <div class="receipt-box">
+        <div class="receipt-header">
+            <h1>Qurban Receipt</h1>
+            <p>Thank You For Your Qurban Contribution</p>
+        </div>
+
+        <div class="receipt-details">
+            <div class="receipt-info-row">
+                <span>Qurban ID</span>
+                <span>#{{ qurban.id }}</span>
+            </div>
+            <div class="receipt-info-row">
+                <span>Donor IC</span>
+                <span>{{ qurban.donor.useric }}</span>
+            </div>
+            <div class="receipt-info-row">
+                <span>Donor Name</span>
+                <span>{{ qurban.donor.name }}</span>
+            </div>
+            <div class="receipt-info-row">
+                <span>Animal Type</span>
+                <span>{{ qurban.animal_type }}</span>
+            </div>
+            <div class="receipt-info-row">
+                <span>Participation Type</span>
+                <span>{{ qurban.participation_type }}</span>
+            </div>
+            {% if qurban.participation_type == 'whole' %}
+                <div class="receipt-info-row">
+                    <span>Number of Animals</span>
+                    <span>{{ qurban.whole_amount }}</span>
+                </div>
+            {% elif qurban.participation_type == 'part' %}
+                <div class="receipt-info-row">
+                    <span>Number of Parts</span>
+                    <span>{{ qurban.part_amount }}</span>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="receipt-content">
+            <div class="item-row">
+                <div class="item-details">
+                    <div class="item-name">Meat Handling:</div>
+                    <div class="item-description">
+                        Donate Meat:
+                        {% if qurban.donate_meat %}
+                            Yes
+                            <br>Recipient Type: {{ qurban.recipient_type }}
+                        {% else %}
+                            No
+                            <br>Collection Type: {{ qurban.collection_meat_type }}
+                            {% if qurban.collection_meat_type == 'pickup' %}
+                                <br>Preferred Pickup Date: {{ qurban.pickup_date|date:"d M Y" }}
+                                <br>Preferred Pickup Time: {{ qurban.pickup_time|time:"h:i A" }}
+                            {% elif qurban.collection_meat_type == 'mosque' %}
+                                <br>Delivery Address: {{ qurban.location }}
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="paid-stamp">
+            <img src="{{ paid_stamp_url }}" alt="Paid Stamp">
+        </div>
+
+        <div class="receipt-summary">
+            <div class="summary-row total">
+                <span>Total Payment</span>
+                <span class="value">RM{{ qurban.total_price|floatformat:2 }}</span>
+            </div>
+        </div>
+    </div>
+    <div class="receipt-buttons">
+        <button class="btn btn-print" onclick="window.print()">Print Now</button>
+        <a href="{% url 'mainpage' %}" class="btn btn-back">Go Back Home</a>
+    </div>
+</div>
+
+
+</body>
+</html>
